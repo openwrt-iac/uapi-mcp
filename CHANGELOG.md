@@ -6,6 +6,12 @@ follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [4.0.1] - 2026-11-29
+
+Tracks the uapi 4.0 wire surface, as 4.0.0 does: the catalog and the vendored spec do
+not change. An error result now shows every field of uapi's error envelope, such as
+`reload_error`, the cause of a failed reload.
+
 ### Fixed
 - An error result dropped every field of uapi's error envelope other than `code`,
   `message`, the field errors and `request_id`. The lost fields include `reload_error`,
