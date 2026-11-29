@@ -13,7 +13,9 @@ follows Keep a Changelog.
   the package that a failed restore left in an unknown state. Each other top-level
   field now follows as one `name: value` line, sorted by name, so a field that a uapi
   4.x minor adds needs no release of uapi-mcp. The instructions tell the agent not to
-  retry a write whose error holds `restore_error`, and to tell the user. (#14)
+  retry a write whose error holds `restore_error`, and to tell the user. These fields can
+  quote the output of a daemon or a command, and that output can quote a write-only key:
+  the README says where the host keeps the text. (#14)
 
 ## [4.0.0] - 2026-11-24
 
