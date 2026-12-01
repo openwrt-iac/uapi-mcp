@@ -34,10 +34,10 @@ func generateCatalog(t *testing.T) catalog {
 // tool surface.
 func TestEndpointCount(t *testing.T) {
 	c := generateCatalog(t)
-	if len(c.Endpoints) != 258 {
-		t.Errorf("got %d endpoints, want 258", len(c.Endpoints))
+	if len(c.Endpoints) != 272 {
+		t.Errorf("got %d endpoints, want 272", len(c.Endpoints))
 	}
-	if c.UAPIVersion != "4.0.0" {
+	if c.UAPIVersion != "4.1.0" {
 		t.Errorf("uapi_version = %q", c.UAPIVersion)
 	}
 }

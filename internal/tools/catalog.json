@@ -1,6 +1,250 @@
 {
   "endpoints": [
     {
+      "tool": "dhcp_cname_adopt",
+      "summary": "Adopt an anonymous DHCP CNAME into uapi management. The section is renamed to a uapi-generated ULID and `managed` flips to `true`; subsequent writes (PUT, PATCH, DELETE) are then permitted. **The id changes**: the response carries the new ULID; any client state pointing at the original anonymous id (`cfgXXXXXX`) must be updated. Idempotent: adopting an already-managed section returns 409 unmanaged_resource (see error envelope).\n\nHTTP POST /dhcp/cnames/{id}/adopt",
+      "method": "POST",
+      "path": "/dhcp/cnames/{id}/adopt",
+      "pathParams": [
+        "id"
+      ],
+      "input": {
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "description": "Section identifier (uapi-generated ULID for managed sections, uci cfg-name for unmanaged)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "tool": "dhcp_cname_delete",
+      "summary": "Delete a cnames\n\nHTTP DELETE /dhcp/cnames/{id}",
+      "method": "DELETE",
+      "path": "/dhcp/cnames/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "input": {
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "description": "Section identifier (uapi-generated ULID for managed sections, uci cfg-name for unmanaged)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "tool": "dhcp_cname_merge",
+      "summary": "Default content-type uses RFC 7396 merge-patch semantics (partial object). `application/json-patch+json` selects RFC 6902 JSON Patch with ops add/remove/replace/move/copy/test (the test op enables atomic compare-and-swap without If-Match).\n\nThis tool sends the body as application/json (RFC 7396 merge-patch); it cannot send RFC 6902 JSON Patch.\n\nHTTP PATCH /dhcp/cnames/{id}",
+      "method": "PATCH",
+      "path": "/dhcp/cnames/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "bodyKind": "wrapped",
+      "input": {
+        "additionalProperties": true,
+        "properties": {
+          "body": {
+            "additionalProperties": true,
+            "description": "Merge-patch body (RFC 7396): any subset of DhcpCnamesRequest, which describes the fields.",
+            "properties": {
+              "cname": {
+                "description": "Alias that dnsmasq answers with a CNAME to `target`, LuCI's Domain. A write takes the labels that LuCI's form takes: letters, digits and dashes, at most 63 characters, starting with a letter, a digit or an underscore and ending with a letter or a digit. LuCI's form also takes a leading `*`, `*.` or `.`, which a write refuses: dnsmasq treats `*.` as a wildcard only in an `auth-zone`, and otherwise answers only a query for the literal name, as it does for the other two. A write also refuses a final dot, which LuCI's form takes: unbound's `dnsmasq.sh` adds a dot when it makes its record of the alias, without removing the one that is there, and unbound does not start with a name that ends with two. dnsmasq reads the name the same way without it. A read gives any single word. A name of more than 253 characters without its final dot, or with a label of more than 63, is an error of the section, because dnsmasq does not start with it. A stored value with a space or a tab is an error of the section and blocks every write of it, because unbound splits its records at spaces. A stored list reads as its values joined with spaces, as dnsmasq.init reads it, and blocks a write the same way. An alias that another section already gives to the same dnsmasq instance answers `422 conflict`, compared without case and without a final dot, since dnsmasq does not start with it. A section without `target`, or whose `instance` names no dnsmasq section, gives no alias, as dnsmasq.init skips it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
+                "type": "string"
+              },
+              "instance": {
+                "description": "The dhcp/dnsmasq section (instance) that answers this alias. Unset, every instance does. unbound ignores it. LuCI's form does not show it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "target": {
+                "description": "Name that the alias points to, LuCI's Target. A write takes the shape of LuCI's `hostname` datatype: letters, digits, underscores, dashes and dots, and a name with a dot also holds a character other than a digit or a dot, so `10.0.0.1` is refused. A write also refuses a final dot, as for `cname`. A read gives any single word. A name of more than 253 characters without its final dot, or with a label of more than 63, is an error of the section, because dnsmasq does not start with it. LuCI's form takes such a label here. A target equal to `cname`, compared as for a duplicate alias, answers `422 conflict`, because dnsmasq does not start with an alias that points to itself. A loop through other sections is left to the `--test` check of dnsmasq. dnsmasq answers the CNAME only for a target that it knows itself, such as a `dhcp/domains` record, a static lease or another CNAME, not for one that it would ask upstream. A stored value with a space or a tab, or a list, is an error of the section as for `cname`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "id": {
+            "description": "Section identifier (uapi-generated ULID for managed sections, uci cfg-name for unmanaged)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "body"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "tool": "dhcp_cname_read",
+      "summary": "Supports conditional GET via `If-None-Match` (or `?if_none_match=`). A matching ETag returns 304 with no body.\n\nHTTP GET /dhcp/cnames/{id}",
+      "method": "GET",
+      "path": "/dhcp/cnames/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "input": {
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "description": "Section identifier (uapi-generated ULID for managed sections, uci cfg-name for unmanaged)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "tool": "dhcp_cname_replace",
+      "summary": "Honors `If-Match` and `If-None-Match` (header, or `?if_match=` / `?if_none_match=`). A stale `If-Match`, or an `If-None-Match` that matches, gives 412 with nothing written.\n\nHTTP PUT /dhcp/cnames/{id}",
+      "method": "PUT",
+      "path": "/dhcp/cnames/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "bodyKind": "wrapped",
+      "input": {
+        "additionalProperties": true,
+        "properties": {
+          "body": {
+            "additionalProperties": true,
+            "description": "Request body for the uapi resource backed by uci dhcp.cname.",
+            "properties": {
+              "cname": {
+                "description": "Alias that dnsmasq answers with a CNAME to `target`, LuCI's Domain. A write takes the labels that LuCI's form takes: letters, digits and dashes, at most 63 characters, starting with a letter, a digit or an underscore and ending with a letter or a digit. LuCI's form also takes a leading `*`, `*.` or `.`, which a write refuses: dnsmasq treats `*.` as a wildcard only in an `auth-zone`, and otherwise answers only a query for the literal name, as it does for the other two. A write also refuses a final dot, which LuCI's form takes: unbound's `dnsmasq.sh` adds a dot when it makes its record of the alias, without removing the one that is there, and unbound does not start with a name that ends with two. dnsmasq reads the name the same way without it. A read gives any single word. A name of more than 253 characters without its final dot, or with a label of more than 63, is an error of the section, because dnsmasq does not start with it. A stored value with a space or a tab is an error of the section and blocks every write of it, because unbound splits its records at spaces. A stored list reads as its values joined with spaces, as dnsmasq.init reads it, and blocks a write the same way. An alias that another section already gives to the same dnsmasq instance answers `422 conflict`, compared without case and without a final dot, since dnsmasq does not start with it. A section without `target`, or whose `instance` names no dnsmasq section, gives no alias, as dnsmasq.init skips it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
+                "type": "string"
+              },
+              "instance": {
+                "description": "The dhcp/dnsmasq section (instance) that answers this alias. Unset, every instance does. unbound ignores it. LuCI's form does not show it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "target": {
+                "description": "Name that the alias points to, LuCI's Target. A write takes the shape of LuCI's `hostname` datatype: letters, digits, underscores, dashes and dots, and a name with a dot also holds a character other than a digit or a dot, so `10.0.0.1` is refused. A write also refuses a final dot, as for `cname`. A read gives any single word. A name of more than 253 characters without its final dot, or with a label of more than 63, is an error of the section, because dnsmasq does not start with it. LuCI's form takes such a label here. A target equal to `cname`, compared as for a duplicate alias, answers `422 conflict`, because dnsmasq does not start with an alias that points to itself. A loop through other sections is left to the `--test` check of dnsmasq. dnsmasq answers the CNAME only for a target that it knows itself, such as a `dhcp/domains` record, a static lease or another CNAME, not for one that it would ask upstream. A stored value with a space or a tab, or a list, is an error of the section as for `cname`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "cname",
+              "target"
+            ],
+            "type": "object"
+          },
+          "id": {
+            "description": "Section identifier (uapi-generated ULID for managed sections, uci cfg-name for unmanaged)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "body"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "tool": "dhcp_cnames_create",
+      "summary": "Create a cnames\n\nHTTP POST /dhcp/cnames",
+      "method": "POST",
+      "path": "/dhcp/cnames",
+      "bodyKind": "flat",
+      "input": {
+        "additionalProperties": true,
+        "properties": {
+          "cname": {
+            "description": "Alias that dnsmasq answers with a CNAME to `target`, LuCI's Domain. A write takes the labels that LuCI's form takes: letters, digits and dashes, at most 63 characters, starting with a letter, a digit or an underscore and ending with a letter or a digit. LuCI's form also takes a leading `*`, `*.` or `.`, which a write refuses: dnsmasq treats `*.` as a wildcard only in an `auth-zone`, and otherwise answers only a query for the literal name, as it does for the other two. A write also refuses a final dot, which LuCI's form takes: unbound's `dnsmasq.sh` adds a dot when it makes its record of the alias, without removing the one that is there, and unbound does not start with a name that ends with two. dnsmasq reads the name the same way without it. A read gives any single word. A name of more than 253 characters without its final dot, or with a label of more than 63, is an error of the section, because dnsmasq does not start with it. A stored value with a space or a tab is an error of the section and blocks every write of it, because unbound splits its records at spaces. A stored list reads as its values joined with spaces, as dnsmasq.init reads it, and blocks a write the same way. An alias that another section already gives to the same dnsmasq instance answers `422 conflict`, compared without case and without a final dot, since dnsmasq does not start with it. A section without `target`, or whose `instance` names no dnsmasq section, gives no alias, as dnsmasq.init skips it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
+            "type": "string"
+          },
+          "instance": {
+            "description": "The dhcp/dnsmasq section (instance) that answers this alias. Unset, every instance does. unbound ignores it. LuCI's form does not show it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target": {
+            "description": "Name that the alias points to, LuCI's Target. A write takes the shape of LuCI's `hostname` datatype: letters, digits, underscores, dashes and dots, and a name with a dot also holds a character other than a digit or a dot, so `10.0.0.1` is refused. A write also refuses a final dot, as for `cname`. A read gives any single word. A name of more than 253 characters without its final dot, or with a label of more than 63, is an error of the section, because dnsmasq does not start with it. LuCI's form takes such a label here. A target equal to `cname`, compared as for a duplicate alias, answers `422 conflict`, because dnsmasq does not start with an alias that points to itself. A loop through other sections is left to the `--test` check of dnsmasq. dnsmasq answers the CNAME only for a target that it knows itself, such as a `dhcp/domains` record, a static lease or another CNAME, not for one that it would ask upstream. A stored value with a space or a tab, or a list, is an error of the section as for `cname`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "cname",
+          "target"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "tool": "dhcp_cnames_list",
+      "summary": "List cnames\n\nHTTP GET /dhcp/cnames",
+      "method": "GET",
+      "path": "/dhcp/cnames",
+      "queryParams": [
+        "managed"
+      ],
+      "paginated": true,
+      "input": {
+        "additionalProperties": true,
+        "properties": {
+          "managed": {
+            "description": "Filter by managed flag. Another value answers 400.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
       "tool": "dhcp_dnsmasq_merge",
       "summary": "Merge-patch by default; `application/json-patch+json` selects RFC 6902 ops.\n\nThis tool sends the body as application/json (RFC 7396 merge-patch); it cannot send RFC 6902 JSON Patch.\n\nHTTP PATCH /dhcp/dnsmasq",
       "method": "PATCH",
@@ -152,6 +396,250 @@
       }
     },
     {
+      "tool": "dhcp_domain_adopt",
+      "summary": "Adopt an anonymous DHCP domain into uapi management. The section is renamed to a uapi-generated ULID and `managed` flips to `true`; subsequent writes (PUT, PATCH, DELETE) are then permitted. **The id changes**: the response carries the new ULID; any client state pointing at the original anonymous id (`cfgXXXXXX`) must be updated. Idempotent: adopting an already-managed section returns 409 unmanaged_resource (see error envelope).\n\nHTTP POST /dhcp/domains/{id}/adopt",
+      "method": "POST",
+      "path": "/dhcp/domains/{id}/adopt",
+      "pathParams": [
+        "id"
+      ],
+      "input": {
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "description": "Section identifier (uapi-generated ULID for managed sections, uci cfg-name for unmanaged)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "tool": "dhcp_domain_delete",
+      "summary": "Delete a domains\n\nHTTP DELETE /dhcp/domains/{id}",
+      "method": "DELETE",
+      "path": "/dhcp/domains/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "input": {
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "description": "Section identifier (uapi-generated ULID for managed sections, uci cfg-name for unmanaged)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "tool": "dhcp_domain_merge",
+      "summary": "Default content-type uses RFC 7396 merge-patch semantics (partial object). `application/json-patch+json` selects RFC 6902 JSON Patch with ops add/remove/replace/move/copy/test (the test op enables atomic compare-and-swap without If-Match).\n\nThis tool sends the body as application/json (RFC 7396 merge-patch); it cannot send RFC 6902 JSON Patch.\n\nHTTP PATCH /dhcp/domains/{id}",
+      "method": "PATCH",
+      "path": "/dhcp/domains/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "bodyKind": "wrapped",
+      "input": {
+        "additionalProperties": true,
+        "properties": {
+          "body": {
+            "additionalProperties": true,
+            "description": "Merge-patch body (RFC 7396): any subset of DhcpDomainsRequest, which describes the fields.",
+            "properties": {
+              "id": {
+                "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
+                "type": "string"
+              },
+              "instance": {
+                "description": "The dhcp/dnsmasq section (instance) whose hosts file gets this record. Unset, every instance gets it. unbound ignores it. LuCI's form does not show it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ip": {
+                "description": "IPv4 or IPv6 address without a prefix length, LuCI's IP address. dnsmasq skips a domain without one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "Hostname that dnsmasq answers with `ip`, LuCI's Hostname. A write takes letters, digits, underscores, dashes and dots, in the shape that LuCI's `hostname` datatype takes, with the limits of a DNS name, which unbound enforces: labels of 1 to 63 characters, and at most 253 characters in all. A write also refuses the final dot that LuCI takes: unbound's `dnsmasq.sh` adds a dot to the name of the record that `add_extra_dns` makes, without removing the one that is there, and unbound does not start with a name that ends with two. LuCI also refuses a name with a dot that holds only digits and dots, such as `10.0.0.1`, but a write takes it. A read also gives another single word. A stored value with a space or a tab is an error of the section and blocks every write of it: dnsmasq.init makes each word a name of the address, and unbound takes the whole value as one name. A stored list reads as its values joined with spaces, as dnsmasq.init reads it, and blocks a write the same way.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "id": {
+            "description": "Section identifier (uapi-generated ULID for managed sections, uci cfg-name for unmanaged)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "body"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "tool": "dhcp_domain_read",
+      "summary": "Supports conditional GET via `If-None-Match` (or `?if_none_match=`). A matching ETag returns 304 with no body.\n\nHTTP GET /dhcp/domains/{id}",
+      "method": "GET",
+      "path": "/dhcp/domains/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "input": {
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "description": "Section identifier (uapi-generated ULID for managed sections, uci cfg-name for unmanaged)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "tool": "dhcp_domain_replace",
+      "summary": "Honors `If-Match` and `If-None-Match` (header, or `?if_match=` / `?if_none_match=`). A stale `If-Match`, or an `If-None-Match` that matches, gives 412 with nothing written.\n\nHTTP PUT /dhcp/domains/{id}",
+      "method": "PUT",
+      "path": "/dhcp/domains/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "bodyKind": "wrapped",
+      "input": {
+        "additionalProperties": true,
+        "properties": {
+          "body": {
+            "additionalProperties": true,
+            "description": "Request body for the uapi resource backed by uci dhcp.domain.",
+            "properties": {
+              "id": {
+                "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
+                "type": "string"
+              },
+              "instance": {
+                "description": "The dhcp/dnsmasq section (instance) whose hosts file gets this record. Unset, every instance gets it. unbound ignores it. LuCI's form does not show it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ip": {
+                "description": "IPv4 or IPv6 address without a prefix length, LuCI's IP address. dnsmasq skips a domain without one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "Hostname that dnsmasq answers with `ip`, LuCI's Hostname. A write takes letters, digits, underscores, dashes and dots, in the shape that LuCI's `hostname` datatype takes, with the limits of a DNS name, which unbound enforces: labels of 1 to 63 characters, and at most 253 characters in all. A write also refuses the final dot that LuCI takes: unbound's `dnsmasq.sh` adds a dot to the name of the record that `add_extra_dns` makes, without removing the one that is there, and unbound does not start with a name that ends with two. LuCI also refuses a name with a dot that holds only digits and dots, such as `10.0.0.1`, but a write takes it. A read also gives another single word. A stored value with a space or a tab is an error of the section and blocks every write of it: dnsmasq.init makes each word a name of the address, and unbound takes the whole value as one name. A stored list reads as its values joined with spaces, as dnsmasq.init reads it, and blocks a write the same way.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "ip"
+            ],
+            "type": "object"
+          },
+          "id": {
+            "description": "Section identifier (uapi-generated ULID for managed sections, uci cfg-name for unmanaged)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "body"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "tool": "dhcp_domains_create",
+      "summary": "Create a domains\n\nHTTP POST /dhcp/domains",
+      "method": "POST",
+      "path": "/dhcp/domains",
+      "bodyKind": "flat",
+      "input": {
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
+            "type": "string"
+          },
+          "instance": {
+            "description": "The dhcp/dnsmasq section (instance) whose hosts file gets this record. Unset, every instance gets it. unbound ignores it. LuCI's form does not show it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ip": {
+            "description": "IPv4 or IPv6 address without a prefix length, LuCI's IP address. dnsmasq skips a domain without one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "Hostname that dnsmasq answers with `ip`, LuCI's Hostname. A write takes letters, digits, underscores, dashes and dots, in the shape that LuCI's `hostname` datatype takes, with the limits of a DNS name, which unbound enforces: labels of 1 to 63 characters, and at most 253 characters in all. A write also refuses the final dot that LuCI takes: unbound's `dnsmasq.sh` adds a dot to the name of the record that `add_extra_dns` makes, without removing the one that is there, and unbound does not start with a name that ends with two. LuCI also refuses a name with a dot that holds only digits and dots, such as `10.0.0.1`, but a write takes it. A read also gives another single word. A stored value with a space or a tab is an error of the section and blocks every write of it: dnsmasq.init makes each word a name of the address, and unbound takes the whole value as one name. A stored list reads as its values joined with spaces, as dnsmasq.init reads it, and blocks a write the same way.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "ip"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "tool": "dhcp_domains_list",
+      "summary": "List domains\n\nHTTP GET /dhcp/domains",
+      "method": "GET",
+      "path": "/dhcp/domains",
+      "queryParams": [
+        "managed"
+      ],
+      "paginated": true,
+      "input": {
+        "additionalProperties": true,
+        "properties": {
+          "managed": {
+            "description": "Filter by managed flag. Another value answers 400.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
       "tool": "dhcp_host_adopt",
       "summary": "Adopt an anonymous DHCP host into uapi management. The section is renamed to a uapi-generated ULID and `managed` flips to `true`; subsequent writes (PUT, PATCH, DELETE) are then permitted. **The id changes**: the response carries the new ULID; any client state pointing at the original anonymous id (`cfgXXXXXX`) must be updated. Idempotent: adopting an already-managed section returns 409 unmanaged_resource (see error envelope).\n\nHTTP POST /dhcp/hosts/{id}/adopt",
       "method": "POST",
@@ -285,7 +773,7 @@
                 ]
               },
               "name": {
-                "description": "Hostname dnsmasq answers for this reservation. A comma, a double quote, a `#` or a control character is refused, because the name goes into dnsmasq's config line.",
+                "description": "Hostname dnsmasq answers for this reservation. A comma, a double quote, a `#` or a control character is refused, because the name goes into dnsmasq's config line. A write also refuses a final dot, which LuCI takes: unbound's `dnsmasq.sh` adds a dot to the name of the record that `add_extra_dns` makes from a host with `dns` set, without removing the one that is there, and unbound does not start with a name that ends with two. A client loses nothing when it drops the dot, since dnsmasq reads the name of a `dhcp-host` line the same way without it. A stored name with a final dot still reads, and a write of another field keeps it.",
                 "type": [
                   "string",
                   "null"
@@ -425,7 +913,7 @@
                 ]
               },
               "name": {
-                "description": "Hostname dnsmasq answers for this reservation. A comma, a double quote, a `#` or a control character is refused, because the name goes into dnsmasq's config line.",
+                "description": "Hostname dnsmasq answers for this reservation. A comma, a double quote, a `#` or a control character is refused, because the name goes into dnsmasq's config line. A write also refuses a final dot, which LuCI takes: unbound's `dnsmasq.sh` adds a dot to the name of the record that `add_extra_dns` makes from a host with `dns` set, without removing the one that is there, and unbound does not start with a name that ends with two. A client loses nothing when it drops the dot, since dnsmasq reads the name of a `dhcp-host` line the same way without it. A stored name with a final dot still reads, and a write of another field keeps it.",
                 "type": [
                   "string",
                   "null"
@@ -536,7 +1024,7 @@
             ]
           },
           "name": {
-            "description": "Hostname dnsmasq answers for this reservation. A comma, a double quote, a `#` or a control character is refused, because the name goes into dnsmasq's config line.",
+            "description": "Hostname dnsmasq answers for this reservation. A comma, a double quote, a `#` or a control character is refused, because the name goes into dnsmasq's config line. A write also refuses a final dot, which LuCI takes: unbound's `dnsmasq.sh` adds a dot to the name of the record that `add_extra_dns` makes from a host with `dns` set, without removing the one that is there, and unbound does not start with a name that ends with two. A client loses nothing when it drops the dot, since dnsmasq reads the name of a `dhcp-host` line the same way without it. A stored name with a final dot still reads, and a write of another field keeps it.",
             "type": [
               "string",
               "null"
@@ -14529,5 +15017,5 @@
       }
     }
   ],
-  "uapi_version": "4.0.0"
+  "uapi_version": "4.1.0"
 }

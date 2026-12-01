@@ -8,6 +8,7 @@ import (
 	"context"
 	_ "embed"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/url"
@@ -144,7 +145,15 @@ func handler(c *client.Client, ep Endpoint) mcp.ToolHandler {
 		}
 		if err != nil {
 			if ep.Method == http.MethodDelete && client.IsNotFound(err) {
-				return textResult(fmt.Sprintf("%s %s: 404 Not Found (already absent)", ep.Method, path)), nil
+				// uapi answers the same 404 for a missing section and for a
+				// path that an older uapi has no handler for. Only its message
+				// tells them apart, so the agent gets it.
+				text := fmt.Sprintf("%s %s: 404 Not Found (already absent)", ep.Method, path)
+				var apiErr *client.APIError
+				if errors.As(err, &apiErr) && apiErr.Message != "" {
+					text += ": " + apiErr.Message
+				}
+				return textResult(text), nil
 			}
 			return errorResultFor(err), nil
 		}

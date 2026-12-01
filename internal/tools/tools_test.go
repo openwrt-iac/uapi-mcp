@@ -326,8 +326,9 @@ func TestHandlerDeleteNotFoundIsSuccess(t *testing.T) {
 	if res.IsError {
 		t.Fatal("a 404 on delete is success, not an error")
 	}
-	if text := resultText(t, res); !strings.Contains(text, "already absent") {
-		t.Errorf("text = %q", text)
+	want := "DELETE /firewall/rules/r_gone: 404 Not Found (already absent): no such section"
+	if text := resultText(t, res); text != want {
+		t.Errorf("text = %q, want %q", text, want)
 	}
 }
 
@@ -413,11 +414,11 @@ func TestEmbeddedCatalog(t *testing.T) {
 	if err := json.Unmarshal(catalogJSON, &catalog); err != nil {
 		t.Fatal(err)
 	}
-	if catalog.UAPIVersion != "4.0.0" {
+	if catalog.UAPIVersion != "4.1.0" {
 		t.Errorf("uapi_version = %q", catalog.UAPIVersion)
 	}
-	if len(catalog.Endpoints) != 258 {
-		t.Errorf("endpoints = %d, want 258", len(catalog.Endpoints))
+	if len(catalog.Endpoints) != 272 {
+		t.Errorf("endpoints = %d, want 272", len(catalog.Endpoints))
 	}
 	seen := map[string]bool{}
 	for _, ep := range catalog.Endpoints {

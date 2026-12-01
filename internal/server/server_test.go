@@ -111,8 +111,8 @@ func TestHostSeesTheWholeCatalog(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ListTools: %v", err)
 	}
-	if len(listed.Tools) != 258 {
-		t.Errorf("host sees %d tools, want 258", len(listed.Tools))
+	if len(listed.Tools) != 272 {
+		t.Errorf("host sees %d tools, want 272", len(listed.Tools))
 	}
 	byName := map[string]*mcp.Tool{}
 	for _, tool := range listed.Tools {
