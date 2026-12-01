@@ -6,6 +6,15 @@ follows Keep a Changelog.
 
 ## [Unreleased]
 
+### Added
+- **The catalog comes from the spec of the uapi v4.1.0 tag and holds 272 tools.** The
+  `dhcp_domains_*` and `dhcp_domain_*` tools model the local DNS records of
+  `config domain`, and the `dhcp_cnames_*` and `dhcp_cname_*` tools model the aliases of
+  `config cname`. Each of the two resources has its list, create, read, replace, merge,
+  delete and adopt tools. The `name` of `dhcp_hosts_create`, `dhcp_host_replace` and
+  `dhcp_host_merge` now says that a write refuses a final dot. A router on uapi 4.0 does
+  not have the new endpoints: upgrade it to uapi 4.1.0. (#16)
+
 ## [4.0.1] - 2026-11-29
 
 Tracks the uapi 4.0 wire surface, as 4.0.0 does: the catalog and the vendored spec do

@@ -413,11 +413,11 @@ func TestEmbeddedCatalog(t *testing.T) {
 	if err := json.Unmarshal(catalogJSON, &catalog); err != nil {
 		t.Fatal(err)
 	}
-	if catalog.UAPIVersion != "4.0.0" {
+	if catalog.UAPIVersion != "4.1.0" {
 		t.Errorf("uapi_version = %q", catalog.UAPIVersion)
 	}
-	if len(catalog.Endpoints) != 258 {
-		t.Errorf("endpoints = %d, want 258", len(catalog.Endpoints))
+	if len(catalog.Endpoints) != 272 {
+		t.Errorf("endpoints = %d, want 272", len(catalog.Endpoints))
 	}
 	seen := map[string]bool{}
 	for _, ep := range catalog.Endpoints {

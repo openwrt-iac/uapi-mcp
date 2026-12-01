@@ -28,7 +28,7 @@ ENDPOINT = os.environ.get("UAPI_ENDPOINT", "")
 TOKEN_FILE = os.environ.get("UAPI_TOKEN_FILE", "")
 INSECURE = os.environ.get("UAPI_INSECURE", "1") not in ("0", "false")
 BINARY = os.environ.get("UAPI_MCP_BINARY", "uapi-mcp")
-EXPECTED_TOOLS = 258
+EXPECTED_TOOLS = 272
 
 checks = []
 

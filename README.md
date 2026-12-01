@@ -12,8 +12,9 @@ member of the openwrt-iac family, beside the API itself and the Terraform provid
 ## Requirements
 
 - An OpenWrt router running uapi 4.x, reachable over HTTP(S). uapi 4.x needs OpenWrt main
-  or the next OpenWrt release cut from it. The tool catalog is generated from uapi's 4.0.0
-  spec.
+  or the next OpenWrt release cut from it. The tool catalog is generated from uapi's 4.1.0
+  spec. A router on uapi 4.0 does not have the `dhcp/domains` and `dhcp/cnames` endpoints of
+  4.1: upgrade it to uapi 4.1.0.
 - A router on OpenWrt 25.12 stays on uapi 3.5, which does not install 4.x. Use uapi-mcp 3.5
   with it.
 - Before you upgrade a router from uapi 3.x, read the uapi guide
@@ -63,7 +64,7 @@ Example for an OpenCode client configuration:
 ## The tool surface
 
 The catalog is generated from uapi's OpenAPI spec, vendored at `internal/gen/openapi.json`
-and regenerated with `make gen`. The 4.0.0 spec yields 258 tools, one per endpoint, the
+and regenerated with `make gen`. The 4.1.0 spec yields 272 tools, one per endpoint, the
 `/raw/` passthrough excluded: raw payloads follow uci's field names and carry no
 stability promise across OpenWrt releases, so they are not a fit for an agent either.
 
