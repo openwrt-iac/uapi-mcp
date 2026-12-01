@@ -14,7 +14,8 @@ member of the openwrt-iac family, beside the API itself and the Terraform provid
 - An OpenWrt router running uapi 4.x, reachable over HTTP(S). uapi 4.x needs OpenWrt main
   or the next OpenWrt release cut from it. The tool catalog is generated from uapi's 4.1.0
   spec. A router on uapi 4.0 does not have the `dhcp/domains` and `dhcp/cnames` endpoints of
-  4.1: upgrade it to uapi 4.1.0.
+  4.1: upgrade it to uapi 4.1.0. Such a tool answers `404 not_found` with the message
+  "No handler for this path", and the agent tells the user to upgrade uapi.
 - A router on OpenWrt 25.12 stays on uapi 3.5, which does not install 4.x. Use uapi-mcp 3.5
   with it.
 - Before you upgrade a router from uapi 3.x, read the uapi guide
@@ -81,7 +82,7 @@ plural (`network_interfaces_list`, `firewall_rules_create`), item tools take the
 | `recover` | POST   | Takes a service name, and starts again a daemon that procd gave up on. |
 | `replace` | PUT    | Arguments: the id and a `body` object. Sets the whole section, and removes the options that uapi does not model. |
 | `merge`   | PATCH  | RFC 7396 merge-patch; a `null` removes a field. Keeps the options that uapi does not model. |
-| `delete`  | DELETE | A 404 is success: the section is already absent. |
+| `delete`  | DELETE | A 404 is success: the section is already absent. The result quotes uapi's message. |
 
 Reads return the JSON payload exactly as the router sent it. Writes return what uci holds
 now, plus a footer with uapi's advisory headers when the router sent them: every
@@ -97,8 +98,10 @@ that the kernel holds no drift. Errors
 carry the endpoint, the HTTP status and uapi's error envelope verbatim, field by field
 for 422, so the agent can fix everything in one round trip. Every other field of the
 envelope follows, one line each, such as `reload_error`, the cause of a failed reload.
-Some fields, such as `reload_error` and `restore_error`, can quote the output of a daemon
-or a command. That output can quote any value of the config, a write-only key among them.
+Some fields, such as `reload_error`, `restore_error` and `command_output`, can quote the
+output of a daemon or a command. That output can quote any value of the config, a
+write-only key among them. A feed create that succeeds can also carry the output of
+`apk update`, in `update_output`.
 uapi-mcp writes no log, but the host keeps each tool result in its transcript. Under a CI
 host such as gh-aw, that transcript can land in a log that others read.
 

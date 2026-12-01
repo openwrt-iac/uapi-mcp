@@ -11,9 +11,17 @@ follows Keep a Changelog.
   `dhcp_domains_*` and `dhcp_domain_*` tools model the local DNS records of
   `config domain`, and the `dhcp_cnames_*` and `dhcp_cname_*` tools model the aliases of
   `config cname`. Each of the two resources has its list, create, read, replace, merge,
-  delete and adopt tools. The `name` of `dhcp_hosts_create`, `dhcp_host_replace` and
-  `dhcp_host_merge` now says that a write refuses a final dot. A router on uapi 4.0 does
-  not have the new endpoints: upgrade it to uapi 4.1.0. (#16)
+  delete and adopt tools. (#16)
+
+### Changed
+- The `name` of `dhcp_hosts_create`, `dhcp_host_replace` and `dhcp_host_merge` says that
+  a write refuses a final dot, as uapi 4.1.0 does. (#16)
+- A router on uapi 4.0 does not have the endpoints of the new tools: upgrade it to uapi
+  4.1.0. On such a router, a new tool answers `404 not_found` with the message "No
+  handler for this path", and the instructions tell the agent to ask the user for the
+  upgrade. A delete that answers 404 is still a success, and its result now quotes the
+  message of uapi, because the same 404 comes for a section that is absent and for an
+  endpoint that the router does not have. (#16)
 
 ## [4.0.1] - 2026-11-29
 

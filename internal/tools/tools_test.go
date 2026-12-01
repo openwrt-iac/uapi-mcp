@@ -326,8 +326,9 @@ func TestHandlerDeleteNotFoundIsSuccess(t *testing.T) {
 	if res.IsError {
 		t.Fatal("a 404 on delete is success, not an error")
 	}
-	if text := resultText(t, res); !strings.Contains(text, "already absent") {
-		t.Errorf("text = %q", text)
+	want := "DELETE /firewall/rules/r_gone: 404 Not Found (already absent): no such section"
+	if text := resultText(t, res); text != want {
+		t.Errorf("text = %q, want %q", text, want)
 	}
 }
 
