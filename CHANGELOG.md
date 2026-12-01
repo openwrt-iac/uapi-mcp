@@ -6,6 +6,12 @@ follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-01
+
+Tracks uapi 4.1.0, from the spec of the uapi v4.1.0 tag. The catalog holds 272 tools,
+with the new `dhcp/domains` and `dhcp/cnames`. The other fields that uapi 4.1.0 adds,
+such as `command_output`, reach the agent with no change of uapi-mcp.
+
 ### Added
 - **The catalog comes from the spec of the uapi v4.1.0 tag and holds 272 tools.** The
   `dhcp_domains_*` and `dhcp_domain_*` tools model the local DNS records of
