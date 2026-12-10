@@ -6,6 +6,14 @@ follows Keep a Changelog.
 
 ## [Unreleased]
 
+### Changed
+- **The catalog comes from the spec of the uapi v4.1.1 tag.** It keeps the 272 tools of
+  4.1.0, and only descriptions change. In 13 dhcp write tools, the new text says that a
+  write refuses an `instance` that names no dhcp/dnsmasq section, with `422 conflict`. It
+  also says what odhcpd of OpenWrt main ignores since 2026-12-05, such as `leasefile`,
+  `leasetrigger` and the `dhcpv4` values `relay` and `hybrid`. The 422 messages of uapi
+  4.1.1 reach the agent as uapi sends them. (#18)
+
 ## [4.1.0] - 2026-12-01
 
 Tracks uapi 4.1.0, from the spec of the uapi v4.1.0 tag. The catalog holds 272 tools,
