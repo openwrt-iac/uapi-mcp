@@ -61,7 +61,7 @@
             "description": "Merge-patch body (RFC 7396): any subset of DhcpCnamesRequest, which describes the fields.",
             "properties": {
               "cname": {
-                "description": "Alias that dnsmasq answers with a CNAME to `target`, LuCI's Domain. A write takes the labels that LuCI's form takes: letters, digits and dashes, at most 63 characters, starting with a letter, a digit or an underscore and ending with a letter or a digit. LuCI's form also takes a leading `*`, `*.` or `.`, which a write refuses: dnsmasq treats `*.` as a wildcard only in an `auth-zone`, and otherwise answers only a query for the literal name, as it does for the other two. A write also refuses a final dot, which LuCI's form takes: unbound's `dnsmasq.sh` adds a dot when it makes its record of the alias, without removing the one that is there, and unbound does not start with a name that ends with two. dnsmasq reads the name the same way without it. A read gives any single word. A name of more than 253 characters without its final dot, or with a label of more than 63, is an error of the section, because dnsmasq does not start with it. A stored value with a space or a tab is an error of the section and blocks every write of it, because unbound splits its records at spaces. A stored list reads as its values joined with spaces, as dnsmasq.init reads it, and blocks a write the same way. An alias that another section already gives to the same dnsmasq instance answers `422 conflict`, compared without case and without a final dot, since dnsmasq does not start with it. A section without `target`, or whose `instance` names no dnsmasq section, gives no alias, as dnsmasq.init skips it.",
+                "description": "Alias that dnsmasq answers with a CNAME to `target`, LuCI's Domain. A write takes the labels that LuCI's form takes: letters, digits and dashes, at most 63 characters, starting with a letter, a digit or an underscore and, with two characters or more, ending with a letter or a digit. LuCI's form also takes a leading `*`, `*.` or `.`, which a write refuses: dnsmasq treats `*.` as a wildcard only in an `auth-zone`, and otherwise answers only a query for the literal name, as it does for the other two. A write also refuses a final dot, which LuCI's form takes: unbound's `dnsmasq.sh` adds a dot when it makes its record of the alias, without removing the one that is there, and unbound does not start with a name that ends with two. dnsmasq reads the name the same way without it. A read gives any single word. A name of more than 253 characters without its final dot, or with a label of more than 63, is an error of the section, because dnsmasq does not start with it. A stored value with a space or a tab is an error of the section and blocks every write of it, because unbound splits its records at spaces. A stored list reads as its values joined with spaces, as dnsmasq.init reads it, and blocks a write the same way. An alias that another section already gives to the same dnsmasq instance answers `422 conflict`, compared without case and without a final dot, since dnsmasq does not start with it. A section without `target`, or whose `instance` names no dnsmasq section, gives no alias, as dnsmasq.init skips it.",
                 "type": [
                   "string",
                   "null"
@@ -72,7 +72,7 @@
                 "type": "string"
               },
               "instance": {
-                "description": "The dhcp/dnsmasq section (instance) that answers this alias. Unset, every instance does. unbound ignores it. LuCI's form does not show it.",
+                "description": "The dhcp/dnsmasq section (instance) that answers this alias. Unset, every instance does. A write refuses a name that no dhcp/dnsmasq section has, with `422 conflict`. A stored list of two or more values reads as those values joined with spaces, as dnsmasq.init reads it, and so names no section. Such a value, or a stored name that no section has, blocks every write of the record until a write sets `instance` or clears it. unbound ignores it. LuCI's form does not show it.",
                 "type": [
                   "string",
                   "null"
@@ -139,7 +139,7 @@
             "description": "Request body for the uapi resource backed by uci dhcp.cname.",
             "properties": {
               "cname": {
-                "description": "Alias that dnsmasq answers with a CNAME to `target`, LuCI's Domain. A write takes the labels that LuCI's form takes: letters, digits and dashes, at most 63 characters, starting with a letter, a digit or an underscore and ending with a letter or a digit. LuCI's form also takes a leading `*`, `*.` or `.`, which a write refuses: dnsmasq treats `*.` as a wildcard only in an `auth-zone`, and otherwise answers only a query for the literal name, as it does for the other two. A write also refuses a final dot, which LuCI's form takes: unbound's `dnsmasq.sh` adds a dot when it makes its record of the alias, without removing the one that is there, and unbound does not start with a name that ends with two. dnsmasq reads the name the same way without it. A read gives any single word. A name of more than 253 characters without its final dot, or with a label of more than 63, is an error of the section, because dnsmasq does not start with it. A stored value with a space or a tab is an error of the section and blocks every write of it, because unbound splits its records at spaces. A stored list reads as its values joined with spaces, as dnsmasq.init reads it, and blocks a write the same way. An alias that another section already gives to the same dnsmasq instance answers `422 conflict`, compared without case and without a final dot, since dnsmasq does not start with it. A section without `target`, or whose `instance` names no dnsmasq section, gives no alias, as dnsmasq.init skips it.",
+                "description": "Alias that dnsmasq answers with a CNAME to `target`, LuCI's Domain. A write takes the labels that LuCI's form takes: letters, digits and dashes, at most 63 characters, starting with a letter, a digit or an underscore and, with two characters or more, ending with a letter or a digit. LuCI's form also takes a leading `*`, `*.` or `.`, which a write refuses: dnsmasq treats `*.` as a wildcard only in an `auth-zone`, and otherwise answers only a query for the literal name, as it does for the other two. A write also refuses a final dot, which LuCI's form takes: unbound's `dnsmasq.sh` adds a dot when it makes its record of the alias, without removing the one that is there, and unbound does not start with a name that ends with two. dnsmasq reads the name the same way without it. A read gives any single word. A name of more than 253 characters without its final dot, or with a label of more than 63, is an error of the section, because dnsmasq does not start with it. A stored value with a space or a tab is an error of the section and blocks every write of it, because unbound splits its records at spaces. A stored list reads as its values joined with spaces, as dnsmasq.init reads it, and blocks a write the same way. An alias that another section already gives to the same dnsmasq instance answers `422 conflict`, compared without case and without a final dot, since dnsmasq does not start with it. A section without `target`, or whose `instance` names no dnsmasq section, gives no alias, as dnsmasq.init skips it.",
                 "type": [
                   "string",
                   "null"
@@ -150,7 +150,7 @@
                 "type": "string"
               },
               "instance": {
-                "description": "The dhcp/dnsmasq section (instance) that answers this alias. Unset, every instance does. unbound ignores it. LuCI's form does not show it.",
+                "description": "The dhcp/dnsmasq section (instance) that answers this alias. Unset, every instance does. A write refuses a name that no dhcp/dnsmasq section has, with `422 conflict`. A stored list of two or more values reads as those values joined with spaces, as dnsmasq.init reads it, and so names no section. Such a value, or a stored name that no section has, blocks every write of the record until a write sets `instance` or clears it. unbound ignores it. LuCI's form does not show it.",
                 "type": [
                   "string",
                   "null"
@@ -192,7 +192,7 @@
         "additionalProperties": true,
         "properties": {
           "cname": {
-            "description": "Alias that dnsmasq answers with a CNAME to `target`, LuCI's Domain. A write takes the labels that LuCI's form takes: letters, digits and dashes, at most 63 characters, starting with a letter, a digit or an underscore and ending with a letter or a digit. LuCI's form also takes a leading `*`, `*.` or `.`, which a write refuses: dnsmasq treats `*.` as a wildcard only in an `auth-zone`, and otherwise answers only a query for the literal name, as it does for the other two. A write also refuses a final dot, which LuCI's form takes: unbound's `dnsmasq.sh` adds a dot when it makes its record of the alias, without removing the one that is there, and unbound does not start with a name that ends with two. dnsmasq reads the name the same way without it. A read gives any single word. A name of more than 253 characters without its final dot, or with a label of more than 63, is an error of the section, because dnsmasq does not start with it. A stored value with a space or a tab is an error of the section and blocks every write of it, because unbound splits its records at spaces. A stored list reads as its values joined with spaces, as dnsmasq.init reads it, and blocks a write the same way. An alias that another section already gives to the same dnsmasq instance answers `422 conflict`, compared without case and without a final dot, since dnsmasq does not start with it. A section without `target`, or whose `instance` names no dnsmasq section, gives no alias, as dnsmasq.init skips it.",
+            "description": "Alias that dnsmasq answers with a CNAME to `target`, LuCI's Domain. A write takes the labels that LuCI's form takes: letters, digits and dashes, at most 63 characters, starting with a letter, a digit or an underscore and, with two characters or more, ending with a letter or a digit. LuCI's form also takes a leading `*`, `*.` or `.`, which a write refuses: dnsmasq treats `*.` as a wildcard only in an `auth-zone`, and otherwise answers only a query for the literal name, as it does for the other two. A write also refuses a final dot, which LuCI's form takes: unbound's `dnsmasq.sh` adds a dot when it makes its record of the alias, without removing the one that is there, and unbound does not start with a name that ends with two. dnsmasq reads the name the same way without it. A read gives any single word. A name of more than 253 characters without its final dot, or with a label of more than 63, is an error of the section, because dnsmasq does not start with it. A stored value with a space or a tab is an error of the section and blocks every write of it, because unbound splits its records at spaces. A stored list reads as its values joined with spaces, as dnsmasq.init reads it, and blocks a write the same way. An alias that another section already gives to the same dnsmasq instance answers `422 conflict`, compared without case and without a final dot, since dnsmasq does not start with it. A section without `target`, or whose `instance` names no dnsmasq section, gives no alias, as dnsmasq.init skips it.",
             "type": [
               "string",
               "null"
@@ -203,7 +203,7 @@
             "type": "string"
           },
           "instance": {
-            "description": "The dhcp/dnsmasq section (instance) that answers this alias. Unset, every instance does. unbound ignores it. LuCI's form does not show it.",
+            "description": "The dhcp/dnsmasq section (instance) that answers this alias. Unset, every instance does. A write refuses a name that no dhcp/dnsmasq section has, with `422 conflict`. A stored list of two or more values reads as those values joined with spaces, as dnsmasq.init reads it, and so names no section. Such a value, or a stored name that no section has, blocks every write of the record until a write sets `instance` or clears it. unbound ignores it. LuCI's form does not show it.",
             "type": [
               "string",
               "null"
@@ -460,7 +460,7 @@
                 "type": "string"
               },
               "instance": {
-                "description": "The dhcp/dnsmasq section (instance) whose hosts file gets this record. Unset, every instance gets it. unbound ignores it. LuCI's form does not show it.",
+                "description": "The dhcp/dnsmasq section (instance) whose hosts file gets this record. Unset, every instance gets it. A write refuses a name that no dhcp/dnsmasq section has, with `422 conflict`. A stored list of two or more values reads as those values joined with spaces, as dnsmasq.init reads it, and so names no section. Such a value, or a stored name that no section has, blocks every write of the record until a write sets `instance` or clears it. unbound ignores it. LuCI's form does not show it.",
                 "type": [
                   "string",
                   "null"
@@ -538,7 +538,7 @@
                 "type": "string"
               },
               "instance": {
-                "description": "The dhcp/dnsmasq section (instance) whose hosts file gets this record. Unset, every instance gets it. unbound ignores it. LuCI's form does not show it.",
+                "description": "The dhcp/dnsmasq section (instance) whose hosts file gets this record. Unset, every instance gets it. A write refuses a name that no dhcp/dnsmasq section has, with `422 conflict`. A stored list of two or more values reads as those values joined with spaces, as dnsmasq.init reads it, and so names no section. Such a value, or a stored name that no section has, blocks every write of the record until a write sets `instance` or clears it. unbound ignores it. LuCI's form does not show it.",
                 "type": [
                   "string",
                   "null"
@@ -591,7 +591,7 @@
             "type": "string"
           },
           "instance": {
-            "description": "The dhcp/dnsmasq section (instance) whose hosts file gets this record. Unset, every instance gets it. unbound ignores it. LuCI's form does not show it.",
+            "description": "The dhcp/dnsmasq section (instance) whose hosts file gets this record. Unset, every instance gets it. A write refuses a name that no dhcp/dnsmasq section has, with `422 conflict`. A stored list of two or more values reads as those values joined with spaces, as dnsmasq.init reads it, and so names no section. Such a value, or a stored name that no section has, blocks every write of the record until a write sets `instance` or clears it. unbound ignores it. LuCI's form does not show it.",
             "type": [
               "string",
               "null"
@@ -732,7 +732,7 @@
                 "type": "string"
               },
               "instance": {
-                "description": "Pin this reservation to a specific dhcp/dnsmasq instance (section name)",
+                "description": "The dhcp/dnsmasq section (instance) that serves this reservation, LuCI's Instance. Unset, every instance serves it. odhcpd and unbound ignore it. A write refuses a name that no dhcp/dnsmasq section has, with `422 conflict`. A stored list of two or more values reads as those values joined with spaces, as dnsmasq.init reads it, and so names no section. Such a value, or a stored name that no section has, blocks every write of the record until a write sets `instance` or clears it.",
                 "type": [
                   "string",
                   "null"
@@ -872,7 +872,7 @@
                 "type": "string"
               },
               "instance": {
-                "description": "Pin this reservation to a specific dhcp/dnsmasq instance (section name)",
+                "description": "The dhcp/dnsmasq section (instance) that serves this reservation, LuCI's Instance. Unset, every instance serves it. odhcpd and unbound ignore it. A write refuses a name that no dhcp/dnsmasq section has, with `422 conflict`. A stored list of two or more values reads as those values joined with spaces, as dnsmasq.init reads it, and so names no section. Such a value, or a stored name that no section has, blocks every write of the record until a write sets `instance` or clears it.",
                 "type": [
                   "string",
                   "null"
@@ -983,7 +983,7 @@
             "type": "string"
           },
           "instance": {
-            "description": "Pin this reservation to a specific dhcp/dnsmasq instance (section name)",
+            "description": "The dhcp/dnsmasq section (instance) that serves this reservation, LuCI's Instance. Unset, every instance serves it. odhcpd and unbound ignore it. A write refuses a name that no dhcp/dnsmasq section has, with `422 conflict`. A stored list of two or more values reads as those values joined with spaces, as dnsmasq.init reads it, and so names no section. Such a value, or a stored name that no section has, blocks every write of the record until a write sets `instance` or clears it.",
             "type": [
               "string",
               "null"
@@ -1129,28 +1129,28 @@
             ]
           },
           "leasefile": {
-            "description": "Path where odhcpd persists active leases",
+            "description": "Path where odhcpd persists active leases. odhcpd of OpenWrt main ignores it since 2026-12-05 and keeps one lease file for each interface in its option `leasedir`. The upgrade deletes this option from the section named `odhcpd`",
             "type": [
               "string",
               "null"
             ]
           },
           "leasetrigger": {
-            "description": "Script invoked on lease add/update/del",
+            "description": "Script invoked on lease add/update/del. odhcpd of OpenWrt main ignores it since 2026-12-05, and a DNS server takes the records from the ubus event `dhcp.hosts.update`. The upgrade deletes this option from the section named `odhcpd`",
             "type": [
               "string",
               "null"
             ]
           },
           "loglevel": {
-            "description": "syslog priority (0=emerg .. 7=debug). odhcpd keeps the low 3 bits of another number",
+            "description": "syslog priority (0=emerg .. 7=debug). odhcpd keeps the low 3 bits of another number. With no option, odhcpd of OpenWrt main takes 4 at each reload since 2026-12-05, and odhcpd of OpenWrt 25.12 keeps the level that it has until it restarts",
             "type": [
               "integer",
               "null"
             ]
           },
           "maindhcp": {
-            "description": "Use odhcpd as the DHCPv4 server in place of dnsmasq. A read gives true only for `1` in the section named `odhcpd`, as dnsmasq.init reads it: dnsmasq stops serving DHCPv4 for a number above 0 there, while odhcpd is installed, unless odhcpd is disabled and dnsmasq has DHCPv6 support. odhcpd takes `1` and `true` from any `config odhcpd` section, and for any other value or no option keeps the value that it has, which is false after a start, because a reload does not reset it. So a stored `true` reads false while odhcpd and dnsmasq both serve DHCPv4, and a stored `2` reads false while dnsmasq stops and odhcpd serves only if it did before. A write of true stores `1` and a write of false stores `0`, also when the read already gives that value, so a write that sends the field makes both daemons agree. null removes the option, and odhcpd then keeps its value until it restarts. In a section that is not named `odhcpd`, a read gives false, and a write of true stores `1` and still reads false. LuCI shows any value other than `1` unchecked, and removes the option when it saves the form. Reads false when unset.",
+            "description": "Use odhcpd as the DHCPv4 server in place of dnsmasq. A read gives true only for `1` in the section named `odhcpd`, as dnsmasq.init reads it: dnsmasq stops serving DHCPv4 for a number above 0 there, while odhcpd is installed, unless odhcpd is disabled and dnsmasq has DHCPv6 support. odhcpd takes `1` and `true` from any `config odhcpd` section. For any other value or no option, odhcpd of OpenWrt main takes false at each reload since 2026-12-05, and odhcpd of OpenWrt 25.12 keeps the value that it has, which is false after a start. So a stored `true` reads false while odhcpd and dnsmasq both serve DHCPv4, and a stored `2` reads false while dnsmasq stops and odhcpd does not serve, or on OpenWrt 25.12 serves only if it did before. A write of true stores `1` and a write of false stores `0`, also when the read already gives that value, so a write that sends the field makes both daemons agree. null removes the option, and odhcpd of OpenWrt main then takes false at the reload, while odhcpd of OpenWrt 25.12 keeps its value until it restarts. In a section that is not named `odhcpd`, a read gives false, and a write of true stores `1` and still reads false. LuCI shows any value other than `1` unchecked, and removes the option when it saves the form. Reads false when unset.",
             "type": [
               "boolean",
               "null"
@@ -1242,7 +1242,7 @@
                 ]
               },
               "dhcpv4": {
-                "description": "DHCPv4 service on this interface. LuCI offers `disabled` and `server`, and its DHCP setup writes `server`. dnsmasq serves on every value but `disabled`, and takes an unset value as `disabled`. odhcpd has no DHCPv4 relay and serves on every value but `disabled` too, but only when `dhcp/odhcpd` sets `maindhcp`, and it takes null as `disabled`. One of (may grow): disabled, server, relay, hybrid, null.",
+                "description": "DHCPv4 service on this interface. LuCI offers `disabled` and `server`, and its DHCP setup writes `server`. dnsmasq serves on every value but `disabled`, and takes an unset value as `disabled`. odhcpd has no DHCPv4 relay. odhcpd of OpenWrt 25.12 serves on every value but `disabled` too, and odhcpd of OpenWrt main serves only on `server` since 2026-12-05 and logs an error for `relay` and `hybrid`. odhcpd serves only when `dhcp/odhcpd` sets `maindhcp`, and takes null as `disabled`. One of (may grow): disabled, server, relay, hybrid, null.",
                 "type": [
                   "string",
                   "null"
@@ -1408,7 +1408,7 @@
                 ]
               },
               "dhcpv4": {
-                "description": "DHCPv4 service on this interface. LuCI offers `disabled` and `server`, and its DHCP setup writes `server`. dnsmasq serves on every value but `disabled`, and takes an unset value as `disabled`. odhcpd has no DHCPv4 relay and serves on every value but `disabled` too, but only when `dhcp/odhcpd` sets `maindhcp`, and it takes null as `disabled`. One of (may grow): disabled, server, relay, hybrid, null.",
+                "description": "DHCPv4 service on this interface. LuCI offers `disabled` and `server`, and its DHCP setup writes `server`. dnsmasq serves on every value but `disabled`, and takes an unset value as `disabled`. odhcpd has no DHCPv4 relay. odhcpd of OpenWrt 25.12 serves on every value but `disabled` too, and odhcpd of OpenWrt main serves only on `server` since 2026-12-05 and logs an error for `relay` and `hybrid`. odhcpd serves only when `dhcp/odhcpd` sets `maindhcp`, and takes null as `disabled`. One of (may grow): disabled, server, relay, hybrid, null.",
                 "type": [
                   "string",
                   "null"
@@ -1536,7 +1536,7 @@
             ]
           },
           "dhcpv4": {
-            "description": "DHCPv4 service on this interface. LuCI offers `disabled` and `server`, and its DHCP setup writes `server`. dnsmasq serves on every value but `disabled`, and takes an unset value as `disabled`. odhcpd has no DHCPv4 relay and serves on every value but `disabled` too, but only when `dhcp/odhcpd` sets `maindhcp`, and it takes null as `disabled`. One of (may grow): disabled, server, relay, hybrid, null.",
+            "description": "DHCPv4 service on this interface. LuCI offers `disabled` and `server`, and its DHCP setup writes `server`. dnsmasq serves on every value but `disabled`, and takes an unset value as `disabled`. odhcpd has no DHCPv4 relay. odhcpd of OpenWrt 25.12 serves on every value but `disabled` too, and odhcpd of OpenWrt main serves only on `server` since 2026-12-05 and logs an error for `relay` and `hybrid`. odhcpd serves only when `dhcp/odhcpd` sets `maindhcp`, and takes null as `disabled`. One of (may grow): disabled, server, relay, hybrid, null.",
             "type": [
               "string",
               "null"
@@ -15017,5 +15017,5 @@
       }
     }
   ],
-  "uapi_version": "4.1.0"
+  "uapi_version": "4.1.1"
 }
