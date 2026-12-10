@@ -6,6 +6,11 @@ follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [4.1.1] - 2026-12-10
+
+Tracks uapi 4.1.1, from the spec of the uapi v4.1.1 tag. The catalog keeps 272 tools,
+and only descriptions change. The requests and the results do not change.
+
 ### Changed
 - **The catalog comes from the spec of the uapi v4.1.1 tag.** It keeps the 272 tools of
   4.1.0, and only descriptions change. In 13 dhcp write tools, the new text says that a
