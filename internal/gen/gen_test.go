@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"os"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -322,10 +323,35 @@ func TestDefaultsFoldIntoDescriptions(t *testing.T) {
 		{field("firewall_rules_create", "enabled"), "Reads true when unset."},
 		{field("firewall_rule_merge", "body", "enabled"), "Reads true when unset."},
 		{field("firewall_rules_create", "match", "family"), `Reads "any" when unset.`},
+		{field("network_interfaces_create", "auto"), "up at boot. Reads true when unset."},
 	} {
 		if !strings.HasSuffix(tc.desc, tc.want) {
 			t.Errorf("description %q does not end with %q", tc.desc, tc.want)
 		}
+	}
+}
+
+// A folded enum or default is a sentence of its own, also after a spec text
+// that ends without a period.
+func TestFoldedSentencesFollowAPeriod(t *testing.T) {
+	glued := regexp.MustCompile(`[^.!?] (Reads \S+ when unset\.|One of \(may grow\):)`)
+	var walk func(tool string, node map[string]any)
+	walk = func(tool string, node map[string]any) {
+		if d, _ := node["description"].(string); glued.MatchString(d) {
+			t.Errorf("%s: folded sentence runs into the text: %q", tool, d)
+		}
+		props, _ := node["properties"].(map[string]any)
+		for _, v := range props {
+			if child, ok := v.(map[string]any); ok {
+				walk(tool, child)
+			}
+		}
+		if items, ok := node["items"].(map[string]any); ok {
+			walk(tool, items)
+		}
+	}
+	for _, ep := range generateCatalog(t).Endpoints {
+		walk(ep.Tool, ep.Input)
 	}
 }
 

@@ -707,7 +707,7 @@
                 ]
               },
               "dns": {
-                "description": "Answer DNS queries for this reservation's hostname Reads false when unset.",
+                "description": "Answer DNS queries for this reservation's hostname. Reads false when unset.",
                 "type": [
                   "boolean",
                   "null"
@@ -850,7 +850,7 @@
                 ]
               },
               "dns": {
-                "description": "Answer DNS queries for this reservation's hostname Reads false when unset.",
+                "description": "Answer DNS queries for this reservation's hostname. Reads false when unset.",
                 "type": "boolean"
               },
               "duid": {
@@ -961,7 +961,7 @@
             ]
           },
           "dns": {
-            "description": "Answer DNS queries for this reservation's hostname Reads false when unset.",
+            "description": "Answer DNS queries for this reservation's hostname. Reads false when unset.",
             "type": "boolean"
           },
           "duid": {
@@ -1727,7 +1727,7 @@
                 ]
               },
               "gateway_ports": {
-                "description": "Allow remote port forwarding Reads false when unset.",
+                "description": "Allow remote port forwarding. Reads false when unset.",
                 "type": [
                   "boolean",
                   "null"
@@ -1835,7 +1835,7 @@
                 "type": "boolean"
               },
               "gateway_ports": {
-                "description": "Allow remote port forwarding Reads false when unset.",
+                "description": "Allow remote port forwarding. Reads false when unset.",
                 "type": "boolean"
               },
               "id": {
@@ -1902,7 +1902,7 @@
             "type": "boolean"
           },
           "gateway_ports": {
-            "description": "Allow remote port forwarding Reads false when unset.",
+            "description": "Allow remote port forwarding. Reads false when unset.",
             "type": "boolean"
           },
           "id": {
@@ -2385,7 +2385,7 @@
                 ]
               },
               "family": {
-                "description": "Restrict to an address family. Unset means IPv4 only, which is firewall4's backwards-compatible default for NAT; set 'any' for dual-stack One of (may grow): any, ipv4, ipv6, null.",
+                "description": "Restrict to an address family. Unset means IPv4 only, which is firewall4's backwards-compatible default for NAT; set 'any' for dual-stack. One of (may grow): any, ipv4, ipv6, null.",
                 "type": [
                   "string",
                   "null"
@@ -2454,7 +2454,7 @@
             ]
           },
           "target": {
-            "description": "SNAT rewrites to snat_ip/snat_port, MASQUERADE rewrites to the outbound interface address, ACCEPT exempts matched traffic from source NAT One of (may grow): SNAT, MASQUERADE, ACCEPT. Reads \"MASQUERADE\" when unset.",
+            "description": "SNAT rewrites to snat_ip/snat_port, MASQUERADE rewrites to the outbound interface address, ACCEPT exempts matched traffic from source NAT. One of (may grow): SNAT, MASQUERADE, ACCEPT. Reads \"MASQUERADE\" when unset.",
             "type": "string"
           }
         },
@@ -2619,7 +2619,7 @@
                 ]
               },
               "target": {
-                "description": "SNAT rewrites to snat_ip/snat_port, MASQUERADE rewrites to the outbound interface address, ACCEPT exempts matched traffic from source NAT One of (may grow): SNAT, MASQUERADE, ACCEPT, null. Reads \"MASQUERADE\" when unset.",
+                "description": "SNAT rewrites to snat_ip/snat_port, MASQUERADE rewrites to the outbound interface address, ACCEPT exempts matched traffic from source NAT. One of (may grow): SNAT, MASQUERADE, ACCEPT, null. Reads \"MASQUERADE\" when unset.",
                 "type": [
                   "string",
                   "null"
@@ -2714,7 +2714,7 @@
                     ]
                   },
                   "family": {
-                    "description": "Restrict to an address family. Unset means IPv4 only, which is firewall4's backwards-compatible default for NAT; set 'any' for dual-stack One of (may grow): any, ipv4, ipv6, null.",
+                    "description": "Restrict to an address family. Unset means IPv4 only, which is firewall4's backwards-compatible default for NAT; set 'any' for dual-stack. One of (may grow): any, ipv4, ipv6, null.",
                     "type": [
                       "string",
                       "null"
@@ -2783,7 +2783,7 @@
                 ]
               },
               "target": {
-                "description": "SNAT rewrites to snat_ip/snat_port, MASQUERADE rewrites to the outbound interface address, ACCEPT exempts matched traffic from source NAT One of (may grow): SNAT, MASQUERADE, ACCEPT. Reads \"MASQUERADE\" when unset.",
+                "description": "SNAT rewrites to snat_ip/snat_port, MASQUERADE rewrites to the outbound interface address, ACCEPT exempts matched traffic from source NAT. One of (may grow): SNAT, MASQUERADE, ACCEPT. Reads \"MASQUERADE\" when unset.",
                 "type": "string"
               }
             },
@@ -2963,7 +2963,7 @@
                 ]
               },
               "reflection_src": {
-                "description": "Source address used for hairpinned packets: internal LAN or external WAN One of (may grow): internal, external, null.",
+                "description": "Source address used for hairpinned packets: internal LAN or external WAN. One of (may grow): internal, external, null.",
                 "type": [
                   "string",
                   "null"
@@ -2980,7 +2980,7 @@
                 ]
               },
               "target": {
-                "description": "DNAT forwards an incoming connection onward. SNAT rewrites the source of forwarded traffic and additionally needs match.dest_zone and match.src_dip; it is the legacy spelling, and LuCI migrates such sections to firewall/nat, so prefer that resource for new source NAT One of (may grow): DNAT, SNAT, null. Reads \"DNAT\" when unset.",
+                "description": "DNAT forwards an incoming connection onward. SNAT rewrites the source of forwarded traffic and additionally needs match.dest_zone and match.src_dip; it is the legacy spelling, and LuCI migrates such sections to firewall/nat, so prefer that resource for new source NAT. One of (may grow): DNAT, SNAT, null. Reads \"DNAT\" when unset.",
                 "type": [
                   "string",
                   "null"
@@ -3149,7 +3149,7 @@
                 ]
               },
               "reflection_src": {
-                "description": "Source address used for hairpinned packets: internal LAN or external WAN One of (may grow): internal, external, null.",
+                "description": "Source address used for hairpinned packets: internal LAN or external WAN. One of (may grow): internal, external, null.",
                 "type": [
                   "string",
                   "null"
@@ -3166,7 +3166,7 @@
                 ]
               },
               "target": {
-                "description": "DNAT forwards an incoming connection onward. SNAT rewrites the source of forwarded traffic and additionally needs match.dest_zone and match.src_dip; it is the legacy spelling, and LuCI migrates such sections to firewall/nat, so prefer that resource for new source NAT One of (may grow): DNAT, SNAT. Reads \"DNAT\" when unset.",
+                "description": "DNAT forwards an incoming connection onward. SNAT rewrites the source of forwarded traffic and additionally needs match.dest_zone and match.src_dip; it is the legacy spelling, and LuCI migrates such sections to firewall/nat, so prefer that resource for new source NAT. One of (may grow): DNAT, SNAT. Reads \"DNAT\" when unset.",
                 "type": "string"
               }
             },
@@ -3306,7 +3306,7 @@
             ]
           },
           "reflection_src": {
-            "description": "Source address used for hairpinned packets: internal LAN or external WAN One of (may grow): internal, external, null.",
+            "description": "Source address used for hairpinned packets: internal LAN or external WAN. One of (may grow): internal, external, null.",
             "type": [
               "string",
               "null"
@@ -3323,7 +3323,7 @@
             ]
           },
           "target": {
-            "description": "DNAT forwards an incoming connection onward. SNAT rewrites the source of forwarded traffic and additionally needs match.dest_zone and match.src_dip; it is the legacy spelling, and LuCI migrates such sections to firewall/nat, so prefer that resource for new source NAT One of (may grow): DNAT, SNAT. Reads \"DNAT\" when unset.",
+            "description": "DNAT forwards an incoming connection onward. SNAT rewrites the source of forwarded traffic and additionally needs match.dest_zone and match.src_dip; it is the legacy spelling, and LuCI migrates such sections to firewall/nat, so prefer that resource for new source NAT. One of (may grow): DNAT, SNAT. Reads \"DNAT\" when unset.",
             "type": "string"
           }
         },
@@ -3539,7 +3539,7 @@
                 ]
               },
               "target": {
-                "description": "A read also gives HELPER, which LuCI writes for a conntrack helper rule. uapi does not model the helper, so a write refuses a change to it. A PATCH that sends a stored HELPER back passes, and a PUT answers 422 for it, because a PUT removes the set_helper option, and firewall4 skips a HELPER rule without it. A target of NOTRACK requires `match.src_zone`, a named zone other than `*` One of (may grow): ACCEPT, REJECT, DROP, NOTRACK, MARK, DSCP, null.",
+                "description": "A read also gives HELPER, which LuCI writes for a conntrack helper rule. uapi does not model the helper, so a write refuses a change to it. A PATCH that sends a stored HELPER back passes, and a PUT answers 422 for it, because a PUT removes the set_helper option, and firewall4 skips a HELPER rule without it. A target of NOTRACK requires `match.src_zone`, a named zone other than `*`. One of (may grow): ACCEPT, REJECT, DROP, NOTRACK, MARK, DSCP, null.",
                 "type": [
                   "string",
                   "null"
@@ -3721,7 +3721,7 @@
                 ]
               },
               "target": {
-                "description": "A read also gives HELPER, which LuCI writes for a conntrack helper rule. uapi does not model the helper, so a write refuses a change to it. A PATCH that sends a stored HELPER back passes, and a PUT answers 422 for it, because a PUT removes the set_helper option, and firewall4 skips a HELPER rule without it. A target of NOTRACK requires `match.src_zone`, a named zone other than `*` One of (may grow): ACCEPT, REJECT, DROP, NOTRACK, MARK, DSCP, null.",
+                "description": "A read also gives HELPER, which LuCI writes for a conntrack helper rule. uapi does not model the helper, so a write refuses a change to it. A PATCH that sends a stored HELPER back passes, and a PUT answers 422 for it, because a PUT removes the set_helper option, and firewall4 skips a HELPER rule without it. A target of NOTRACK requires `match.src_zone`, a named zone other than `*`. One of (may grow): ACCEPT, REJECT, DROP, NOTRACK, MARK, DSCP, null.",
                 "type": [
                   "string",
                   "null"
@@ -3877,7 +3877,7 @@
             ]
           },
           "target": {
-            "description": "A read also gives HELPER, which LuCI writes for a conntrack helper rule. uapi does not model the helper, so a write refuses a change to it. A PATCH that sends a stored HELPER back passes, and a PUT answers 422 for it, because a PUT removes the set_helper option, and firewall4 skips a HELPER rule without it. A target of NOTRACK requires `match.src_zone`, a named zone other than `*` One of (may grow): ACCEPT, REJECT, DROP, NOTRACK, MARK, DSCP, null.",
+            "description": "A read also gives HELPER, which LuCI writes for a conntrack helper rule. uapi does not model the helper, so a write refuses a change to it. A PATCH that sends a stored HELPER back passes, and a PUT answers 422 for it, because a PUT removes the set_helper option, and firewall4 skips a HELPER rule without it. A target of NOTRACK requires `match.src_zone`, a named zone other than `*`. One of (may grow): ACCEPT, REJECT, DROP, NOTRACK, MARK, DSCP, null.",
             "type": [
               "string",
               "null"
@@ -4278,28 +4278,28 @@
         "additionalProperties": true,
         "properties": {
           "enable_cdp": {
-            "description": "Emit Cisco Discovery Protocol frames Reads false when unset.",
+            "description": "Emit Cisco Discovery Protocol frames. Reads false when unset.",
             "type": [
               "boolean",
               "null"
             ]
           },
           "enable_edp": {
-            "description": "Emit Extreme Discovery Protocol frames Reads false when unset.",
+            "description": "Emit Extreme Discovery Protocol frames. Reads false when unset.",
             "type": [
               "boolean",
               "null"
             ]
           },
           "enable_fdp": {
-            "description": "Emit Foundry Discovery Protocol frames Reads false when unset.",
+            "description": "Emit Foundry Discovery Protocol frames. Reads false when unset.",
             "type": [
               "boolean",
               "null"
             ]
           },
           "enable_sonmp": {
-            "description": "Emit Nortel SONMP frames Reads false when unset.",
+            "description": "Emit Nortel SONMP frames. Reads false when unset.",
             "type": [
               "boolean",
               "null"
@@ -4321,7 +4321,7 @@
             ]
           },
           "lldp_capabilities": {
-            "description": "Advertise the system capabilities TLV Reads true when unset.",
+            "description": "Advertise the system capabilities TLV. Reads true when unset.",
             "type": [
               "boolean",
               "null"
@@ -6186,7 +6186,7 @@
                 ]
               },
               "ipv6": {
-                "description": "Enable IPv6 on this device Reads true when unset.",
+                "description": "Enable IPv6 on this device. Reads true when unset.",
                 "type": [
                   "boolean",
                   "null"
@@ -6223,7 +6223,7 @@
                 ]
               },
               "type": {
-                "description": "Device type that a write sets. A read also gives a type that uapi does not write, such as the bonding or vrf that LuCI writes, and netifd sets up a type that it does not know as a plain device One of (may grow): bridge, 8021q, 8021ad, macvlan, veth, tun, tap, null.",
+                "description": "Device type that a write sets. A read also gives a type that uapi does not write, such as the bonding or vrf that LuCI writes, and netifd sets up a type that it does not know as a plain device. One of (may grow): bridge, 8021q, 8021ad, macvlan, veth, tun, tap, null.",
                 "type": [
                   "string",
                   "null"
@@ -6301,7 +6301,7 @@
                 ]
               },
               "ipv6": {
-                "description": "Enable IPv6 on this device Reads true when unset.",
+                "description": "Enable IPv6 on this device. Reads true when unset.",
                 "type": "boolean"
               },
               "macaddr": {
@@ -6335,7 +6335,7 @@
                 ]
               },
               "type": {
-                "description": "Device type that a write sets. A read also gives a type that uapi does not write, such as the bonding or vrf that LuCI writes, and netifd sets up a type that it does not know as a plain device One of (may grow): bridge, 8021q, 8021ad, macvlan, veth, tun, tap, null.",
+                "description": "Device type that a write sets. A read also gives a type that uapi does not write, such as the bonding or vrf that LuCI writes, and netifd sets up a type that it does not know as a plain device. One of (may grow): bridge, 8021q, 8021ad, macvlan, veth, tun, tap, null.",
                 "type": [
                   "string",
                   "null"
@@ -6387,7 +6387,7 @@
             ]
           },
           "ipv6": {
-            "description": "Enable IPv6 on this device Reads true when unset.",
+            "description": "Enable IPv6 on this device. Reads true when unset.",
             "type": "boolean"
           },
           "macaddr": {
@@ -6421,7 +6421,7 @@
             ]
           },
           "type": {
-            "description": "Device type that a write sets. A read also gives a type that uapi does not write, such as the bonding or vrf that LuCI writes, and netifd sets up a type that it does not know as a plain device One of (may grow): bridge, 8021q, 8021ad, macvlan, veth, tun, tap, null.",
+            "description": "Device type that a write sets. A read also gives a type that uapi does not write, such as the bonding or vrf that LuCI writes, and netifd sets up a type that it does not know as a plain device. One of (may grow): bridge, 8021q, 8021ad, macvlan, veth, tun, tap, null.",
             "type": [
               "string",
               "null"
@@ -6539,7 +6539,7 @@
                 ]
               },
               "auto": {
-                "description": "Bring this interface up at boot Reads true when unset.",
+                "description": "Bring this interface up at boot. Reads true when unset.",
                 "type": [
                   "boolean",
                   "null"
@@ -7011,7 +7011,7 @@
                 ]
               },
               "reqaddress": {
-                "description": "DHCPv6 IA_NA request mode (dhcpv6) One of (may grow): try, force, none, null.",
+                "description": "DHCPv6 IA_NA request mode (dhcpv6). One of (may grow): try, force, none, null.",
                 "type": [
                   "string",
                   "null"
@@ -7200,7 +7200,7 @@
                 ]
               },
               "auto": {
-                "description": "Bring this interface up at boot Reads true when unset.",
+                "description": "Bring this interface up at boot. Reads true when unset.",
                 "type": "boolean"
               },
               "broadcast": {
@@ -7642,7 +7642,7 @@
                 ]
               },
               "reqaddress": {
-                "description": "DHCPv6 IA_NA request mode (dhcpv6) One of (may grow): try, force, none, null.",
+                "description": "DHCPv6 IA_NA request mode (dhcpv6). One of (may grow): try, force, none, null.",
                 "type": [
                   "string",
                   "null"
@@ -7799,7 +7799,7 @@
             ]
           },
           "auto": {
-            "description": "Bring this interface up at boot Reads true when unset.",
+            "description": "Bring this interface up at boot. Reads true when unset.",
             "type": "boolean"
           },
           "broadcast": {
@@ -8241,7 +8241,7 @@
             ]
           },
           "reqaddress": {
-            "description": "DHCPv6 IA_NA request mode (dhcpv6) One of (may grow): try, force, none, null.",
+            "description": "DHCPv6 IA_NA request mode (dhcpv6). One of (may grow): try, force, none, null.",
             "type": [
               "string",
               "null"
@@ -8861,7 +8861,7 @@
                 ]
               },
               "invert": {
-                "description": "Invert the match selectors Reads false when unset.",
+                "description": "Invert the match selectors. Reads false when unset.",
                 "type": [
                   "boolean",
                   "null"
@@ -9032,7 +9032,7 @@
                 ]
               },
               "invert": {
-                "description": "Invert the match selectors Reads false when unset.",
+                "description": "Invert the match selectors. Reads false when unset.",
                 "type": "boolean"
               },
               "ipproto": {
@@ -9171,7 +9171,7 @@
             ]
           },
           "invert": {
-            "description": "Invert the match selectors Reads false when unset.",
+            "description": "Invert the match selectors. Reads false when unset.",
             "type": "boolean"
           },
           "ipproto": {
@@ -11237,7 +11237,7 @@
                 ]
               },
               "overhead": {
-                "description": "Per-packet overhead bytes for link-layer accounting Reads 0 when unset.",
+                "description": "Per-packet overhead bytes for link-layer accounting. Reads 0 when unset.",
                 "type": [
                   "integer",
                   "null"
@@ -11472,7 +11472,7 @@
                 "type": "boolean"
               },
               "overhead": {
-                "description": "Per-packet overhead bytes for link-layer accounting Reads 0 when unset.",
+                "description": "Per-packet overhead bytes for link-layer accounting. Reads 0 when unset.",
                 "type": [
                   "integer",
                   "null"
@@ -11666,7 +11666,7 @@
             "type": "boolean"
           },
           "overhead": {
-            "description": "Per-packet overhead bytes for link-layer accounting Reads 0 when unset.",
+            "description": "Per-packet overhead bytes for link-layer accounting. Reads 0 when unset.",
             "type": [
               "integer",
               "null"
@@ -12133,14 +12133,14 @@
             "description": "Merge-patch body (RFC 7396): any subset of SystemTimeserversRequest, which describes the fields.",
             "properties": {
               "enable_server": {
-                "description": "Also serve time to LAN clients Reads false when unset.",
+                "description": "Also serve time to LAN clients. Reads false when unset.",
                 "type": [
                   "boolean",
                   "null"
                 ]
               },
               "enabled": {
-                "description": "Whether sysntpd runs at all Reads true when unset.",
+                "description": "Whether sysntpd runs at all. Reads true when unset.",
                 "type": [
                   "boolean",
                   "null"
@@ -12168,7 +12168,7 @@
                 ]
               },
               "use_dhcp": {
-                "description": "Accept NTP servers learned via DHCP option 42 Reads true when unset.",
+                "description": "Accept NTP servers learned via DHCP option 42. Reads true when unset.",
                 "type": [
                   "boolean",
                   "null"
@@ -12228,11 +12228,11 @@
             "description": "Request body for the uapi resource backed by uci system.timeserver.",
             "properties": {
               "enable_server": {
-                "description": "Also serve time to LAN clients Reads false when unset.",
+                "description": "Also serve time to LAN clients. Reads false when unset.",
                 "type": "boolean"
               },
               "enabled": {
-                "description": "Whether sysntpd runs at all Reads true when unset.",
+                "description": "Whether sysntpd runs at all. Reads true when unset.",
                 "type": "boolean"
               },
               "id": {
@@ -12257,7 +12257,7 @@
                 ]
               },
               "use_dhcp": {
-                "description": "Accept NTP servers learned via DHCP option 42 Reads true when unset.",
+                "description": "Accept NTP servers learned via DHCP option 42. Reads true when unset.",
                 "type": "boolean"
               }
             },
@@ -12285,11 +12285,11 @@
         "additionalProperties": true,
         "properties": {
           "enable_server": {
-            "description": "Also serve time to LAN clients Reads false when unset.",
+            "description": "Also serve time to LAN clients. Reads false when unset.",
             "type": "boolean"
           },
           "enabled": {
-            "description": "Whether sysntpd runs at all Reads true when unset.",
+            "description": "Whether sysntpd runs at all. Reads true when unset.",
             "type": "boolean"
           },
           "id": {
@@ -12314,7 +12314,7 @@
             ]
           },
           "use_dhcp": {
-            "description": "Accept NTP servers learned via DHCP option 42 Reads true when unset.",
+            "description": "Accept NTP servers learned via DHCP option 42. Reads true when unset.",
             "type": "boolean"
           }
         },
@@ -13046,21 +13046,21 @@
                 ]
               },
               "no_dirlists": {
-                "description": "Disable directory listings Reads false when unset.",
+                "description": "Disable directory listings. Reads false when unset.",
                 "type": [
                   "boolean",
                   "null"
                 ]
               },
               "no_symlinks": {
-                "description": "Refuse to follow symlinks under home Reads false when unset.",
+                "description": "Refuse to follow symlinks under home. Reads false when unset.",
                 "type": [
                   "boolean",
                   "null"
                 ]
               },
               "rfc1918_filter": {
-                "description": "Reject requests from RFC1918 ranges with non-RFC1918 host header Reads false when unset.",
+                "description": "Reject requests from RFC1918 ranges with non-RFC1918 host header. Reads false when unset.",
                 "type": [
                   "boolean",
                   "null"
@@ -13242,15 +13242,15 @@
                 ]
               },
               "no_dirlists": {
-                "description": "Disable directory listings Reads false when unset.",
+                "description": "Disable directory listings. Reads false when unset.",
                 "type": "boolean"
               },
               "no_symlinks": {
-                "description": "Refuse to follow symlinks under home Reads false when unset.",
+                "description": "Refuse to follow symlinks under home. Reads false when unset.",
                 "type": "boolean"
               },
               "rfc1918_filter": {
-                "description": "Reject requests from RFC1918 ranges with non-RFC1918 host header Reads false when unset.",
+                "description": "Reject requests from RFC1918 ranges with non-RFC1918 host header. Reads false when unset.",
                 "type": "boolean"
               },
               "script_timeout": {
@@ -13400,15 +13400,15 @@
             ]
           },
           "no_dirlists": {
-            "description": "Disable directory listings Reads false when unset.",
+            "description": "Disable directory listings. Reads false when unset.",
             "type": "boolean"
           },
           "no_symlinks": {
-            "description": "Refuse to follow symlinks under home Reads false when unset.",
+            "description": "Refuse to follow symlinks under home. Reads false when unset.",
             "type": "boolean"
           },
           "rfc1918_filter": {
-            "description": "Reject requests from RFC1918 ranges with non-RFC1918 host header Reads false when unset.",
+            "description": "Reject requests from RFC1918 ranges with non-RFC1918 host header. Reads false when unset.",
             "type": "boolean"
           },
           "script_timeout": {
@@ -13548,7 +13548,7 @@
             ]
           },
           "domain_type": {
-            "description": "Local-zone type for the configured domain One of (may grow): deny, refuse, static, transparent, redirect, nodefault, typetransparent, inform, inform_deny, null.",
+            "description": "Local-zone type for the configured domain. One of (may grow): deny, refuse, static, transparent, redirect, nodefault, typetransparent, inform, inform_deny, null.",
             "type": [
               "string",
               "null"
@@ -13620,7 +13620,7 @@
             ]
           },
           "rebind_protection": {
-            "description": "0 = off, 1 = private nets, 2 = all rebind attacks blocked One of (may grow): 0, 1, 2, null.",
+            "description": "0 = off, 1 = private nets, 2 = all rebind attacks blocked. One of (may grow): 0, 1, 2, null.",
             "type": [
               "string",
               "null"
@@ -14075,7 +14075,7 @@
                 ]
               },
               "cell_density": {
-                "description": "Basic rates by coverage cell density: 0 disabled, 1 normal, 2 high, 3 very high Reads 0 when unset.",
+                "description": "Basic rates by coverage cell density: 0 disabled, 1 normal, 2 high, 3 very high. Reads 0 when unset.",
                 "type": [
                   "integer",
                   "null"
@@ -14097,7 +14097,7 @@
                 ]
               },
               "disabled": {
-                "description": "Disable this radio at boot. wifi-scripts sets up no SSID of a disabled radio, or of one without a `type`, and no SSID without a `mode`. A write that turns the radio on, such as a create without `disabled: true` or a write that gives the radio its type, is refused with `conflict` while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the fields of wireless/interfaces describe. The error names each such SSID and its fields, and `GET /uapi/diagnostics?validate=1` lists them. Such a write is also refused for a stored `cell_density` outside 0 to 3, for which wifi-scripts stops the radio Reads false when unset.",
+                "description": "Disable this radio at boot. wifi-scripts sets up no SSID of a disabled radio, or of one without a `type`, and no SSID without a `mode`. A write that turns the radio on, such as a create without `disabled: true` or a write that gives the radio its type, is refused with `conflict` while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the fields of wireless/interfaces describe. The error names each such SSID and its fields, and `GET /uapi/diagnostics?validate=1` lists them. Such a write is also refused for a stored `cell_density` outside 0 to 3, for which wifi-scripts stops the radio. Reads false when unset.",
                 "type": [
                   "boolean",
                   "null"
@@ -14115,7 +14115,7 @@
                 "type": "string"
               },
               "legacy_rates": {
-                "description": "Allow the legacy 802.11b rates Reads false when unset.",
+                "description": "Allow the legacy 802.11b rates. Reads false when unset.",
                 "type": [
                   "boolean",
                   "null"
@@ -14157,7 +14157,7 @@
                 ]
               },
               "type": {
-                "description": "Driver type that a write sets. A read also gives the type of a vendor driver, whose radio netifd skips unless a handler for it is installed One of (may grow): mac80211, broadcom, null.",
+                "description": "Driver type that a write sets. A read also gives the type of a vendor driver, whose radio netifd skips unless a handler for it is installed. One of (may grow): mac80211, broadcom, null.",
                 "type": [
                   "string",
                   "null"
@@ -14224,7 +14224,7 @@
                 ]
               },
               "cell_density": {
-                "description": "Basic rates by coverage cell density: 0 disabled, 1 normal, 2 high, 3 very high Reads 0 when unset.",
+                "description": "Basic rates by coverage cell density: 0 disabled, 1 normal, 2 high, 3 very high. Reads 0 when unset.",
                 "type": "integer"
               },
               "channel": {
@@ -14243,7 +14243,7 @@
                 ]
               },
               "disabled": {
-                "description": "Disable this radio at boot. wifi-scripts sets up no SSID of a disabled radio, or of one without a `type`, and no SSID without a `mode`. A write that turns the radio on, such as a create without `disabled: true` or a write that gives the radio its type, is refused with `conflict` while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the fields of wireless/interfaces describe. The error names each such SSID and its fields, and `GET /uapi/diagnostics?validate=1` lists them. Such a write is also refused for a stored `cell_density` outside 0 to 3, for which wifi-scripts stops the radio Reads false when unset.",
+                "description": "Disable this radio at boot. wifi-scripts sets up no SSID of a disabled radio, or of one without a `type`, and no SSID without a `mode`. A write that turns the radio on, such as a create without `disabled: true` or a write that gives the radio its type, is refused with `conflict` while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the fields of wireless/interfaces describe. The error names each such SSID and its fields, and `GET /uapi/diagnostics?validate=1` lists them. Such a write is also refused for a stored `cell_density` outside 0 to 3, for which wifi-scripts stops the radio. Reads false when unset.",
                 "type": "boolean"
               },
               "htmode": {
@@ -14258,7 +14258,7 @@
                 "type": "string"
               },
               "legacy_rates": {
-                "description": "Allow the legacy 802.11b rates Reads false when unset.",
+                "description": "Allow the legacy 802.11b rates. Reads false when unset.",
                 "type": "boolean"
               },
               "macaddr": {
@@ -14297,7 +14297,7 @@
                 ]
               },
               "type": {
-                "description": "Driver type that a write sets. A read also gives the type of a vendor driver, whose radio netifd skips unless a handler for it is installed One of (may grow): mac80211, broadcom, null.",
+                "description": "Driver type that a write sets. A read also gives the type of a vendor driver, whose radio netifd skips unless a handler for it is installed. One of (may grow): mac80211, broadcom, null.",
                 "type": [
                   "string",
                   "null"
@@ -14338,7 +14338,7 @@
             ]
           },
           "cell_density": {
-            "description": "Basic rates by coverage cell density: 0 disabled, 1 normal, 2 high, 3 very high Reads 0 when unset.",
+            "description": "Basic rates by coverage cell density: 0 disabled, 1 normal, 2 high, 3 very high. Reads 0 when unset.",
             "type": "integer"
           },
           "channel": {
@@ -14357,7 +14357,7 @@
             ]
           },
           "disabled": {
-            "description": "Disable this radio at boot. wifi-scripts sets up no SSID of a disabled radio, or of one without a `type`, and no SSID without a `mode`. A write that turns the radio on, such as a create without `disabled: true` or a write that gives the radio its type, is refused with `conflict` while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the fields of wireless/interfaces describe. The error names each such SSID and its fields, and `GET /uapi/diagnostics?validate=1` lists them. Such a write is also refused for a stored `cell_density` outside 0 to 3, for which wifi-scripts stops the radio Reads false when unset.",
+            "description": "Disable this radio at boot. wifi-scripts sets up no SSID of a disabled radio, or of one without a `type`, and no SSID without a `mode`. A write that turns the radio on, such as a create without `disabled: true` or a write that gives the radio its type, is refused with `conflict` while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the fields of wireless/interfaces describe. The error names each such SSID and its fields, and `GET /uapi/diagnostics?validate=1` lists them. Such a write is also refused for a stored `cell_density` outside 0 to 3, for which wifi-scripts stops the radio. Reads false when unset.",
             "type": "boolean"
           },
           "htmode": {
@@ -14372,7 +14372,7 @@
             "type": "string"
           },
           "legacy_rates": {
-            "description": "Allow the legacy 802.11b rates Reads false when unset.",
+            "description": "Allow the legacy 802.11b rates. Reads false when unset.",
             "type": "boolean"
           },
           "macaddr": {
@@ -14411,7 +14411,7 @@
             ]
           },
           "type": {
-            "description": "Driver type that a write sets. A read also gives the type of a vendor driver, whose radio netifd skips unless a handler for it is installed One of (may grow): mac80211, broadcom, null.",
+            "description": "Driver type that a write sets. A read also gives the type of a vendor driver, whose radio netifd skips unless a handler for it is installed. One of (may grow): mac80211, broadcom, null.",
             "type": [
               "string",
               "null"
@@ -14516,21 +14516,21 @@
                 ]
               },
               "disabled": {
-                "description": "Disable this iface at boot. wifi-scripts sets an SSID up only while it has a `mode`, the SSID and a radio that `device` names are enabled, and that radio has a `type`, and the daemons read its values only then. A write sets the SSID up when it enables the SSID on an enabled radio, or moves an enabled SSID from a radio that is off or missing to an enabled one. A move between two enabled radios is not checked. wireless/devices refuses a write that turns a radio on while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the other fields describe Reads false when unset.",
+                "description": "Disable this iface at boot. wifi-scripts sets an SSID up only while it has a `mode`, the SSID and a radio that `device` names are enabled, and that radio has a `type`, and the daemons read its values only then. A write sets the SSID up when it enables the SSID on an enabled radio, or moves an enabled SSID from a radio that is off or missing to an enabled one. A move between two enabled radios is not checked. wireless/devices refuses a write that turns a radio on while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the other fields describe. Reads false when unset.",
                 "type": [
                   "boolean",
                   "null"
                 ]
               },
               "encryption": {
-                "description": "Security of the SSID. wifi-scripts sets up psk3 and psk3-mixed as sae and sae-mixed, and wpa-mixed as WPA and WPA2 with EAP. A forced cipher follows a `+`, as LuCI writes it. A write refuses wep with `conflict` unless the router sets WEP up. That needs the shell wifi-scripts, which OpenWrt builds only without `CONFIG_WIFI_SCRIPTS_UCODE`, and the daemon of the mode built with WEP: hostapd in mode ap, and wpa_supplicant in mode sta or adhoc. uapi asks `hostapd -vwep` or `wpa_supplicant -vwep`, as LuCI does. It refuses wep in mode mesh, which takes none. The ucode wifi-scripts, which OpenWrt builds by default, give the daemon no WEP key, and the SSID runs without encryption. The rule covers the wep-open and wep-shared that LuCI writes, and any stored value that starts with wep. A stored WEP value blocks every write of the SSID One of (may grow): none, wep, owe, psk, psk2, psk-mixed, sae, sae-mixed, wpa, wpa2, wpa3, wpa3-mixed, sae-compat, wpa3-192, psk3, psk3-mixed, wpa-mixed, wep-open, wep-shared, psk+ccmp, psk+ccmp256, psk+gcmp, psk+gcmp256, psk+tkip, psk+tkip+ccmp, psk+aes, psk+tkip+aes, psk+aes+tkip, psk+ccmp+tkip, psk2+ccmp, psk2+ccmp256, psk2+gcmp, psk2+gcmp256, psk2+tkip, psk2+tkip+ccmp, psk2+aes, psk2+tkip+aes, psk2+aes+tkip, psk2+ccmp+tkip, psk-mixed+ccmp, psk-mixed+ccmp256, psk-mixed+gcmp, psk-mixed+gcmp256, psk-mixed+tkip, psk-mixed+tkip+ccmp, psk-mixed+aes, psk-mixed+tkip+aes, psk-mixed+aes+tkip, psk-mixed+ccmp+tkip, sae+ccmp, sae+ccmp256, sae+gcmp, sae+gcmp256, sae+tkip, sae+tkip+ccmp, sae+aes, sae+tkip+aes, sae+aes+tkip, sae+ccmp+tkip, wpa+ccmp, wpa+ccmp256, wpa+gcmp, wpa+gcmp256, wpa+tkip, wpa+tkip+ccmp, wpa+aes, wpa+tkip+aes, wpa+aes+tkip, wpa+ccmp+tkip, wpa2+ccmp, wpa2+ccmp256, wpa2+gcmp, wpa2+gcmp256, wpa2+tkip, wpa2+tkip+ccmp, wpa2+aes, wpa2+tkip+aes, wpa2+aes+tkip, wpa2+ccmp+tkip, wpa-mixed+ccmp, wpa-mixed+ccmp256, wpa-mixed+gcmp, wpa-mixed+gcmp256, wpa-mixed+tkip, wpa-mixed+tkip+ccmp, wpa-mixed+aes, wpa-mixed+tkip+aes, wpa-mixed+aes+tkip, wpa-mixed+ccmp+tkip, wpa3+ccmp, wpa3+ccmp256, wpa3+gcmp, wpa3+gcmp256, wpa3+tkip, wpa3+tkip+ccmp, wpa3+aes, wpa3+tkip+aes, wpa3+aes+tkip, wpa3+ccmp+tkip, wpa3-mixed+ccmp, wpa3-mixed+ccmp256, wpa3-mixed+gcmp, wpa3-mixed+gcmp256, wpa3-mixed+tkip, wpa3-mixed+tkip+ccmp, wpa3-mixed+aes, wpa3-mixed+tkip+aes, wpa3-mixed+aes+tkip, wpa3-mixed+ccmp+tkip, wpa3-192+ccmp, wpa3-192+ccmp256, wpa3-192+gcmp, wpa3-192+gcmp256, wpa3-192+tkip, wpa3-192+tkip+ccmp, wpa3-192+aes, wpa3-192+tkip+aes, wpa3-192+aes+tkip, wpa3-192+ccmp+tkip, null. Reads \"none\" when unset.",
+                "description": "Security of the SSID. wifi-scripts sets up psk3 and psk3-mixed as sae and sae-mixed, and wpa-mixed as WPA and WPA2 with EAP. A forced cipher follows a `+`, as LuCI writes it. A write refuses wep with `conflict` unless the router sets WEP up. That needs the shell wifi-scripts, which OpenWrt builds only without `CONFIG_WIFI_SCRIPTS_UCODE`, and the daemon of the mode built with WEP: hostapd in mode ap, and wpa_supplicant in mode sta or adhoc. uapi asks `hostapd -vwep` or `wpa_supplicant -vwep`, as LuCI does. It refuses wep in mode mesh, which takes none. The ucode wifi-scripts, which OpenWrt builds by default, give the daemon no WEP key, and the SSID runs without encryption. The rule covers the wep-open and wep-shared that LuCI writes, and any stored value that starts with wep. A stored WEP value blocks every write of the SSID. One of (may grow): none, wep, owe, psk, psk2, psk-mixed, sae, sae-mixed, wpa, wpa2, wpa3, wpa3-mixed, sae-compat, wpa3-192, psk3, psk3-mixed, wpa-mixed, wep-open, wep-shared, psk+ccmp, psk+ccmp256, psk+gcmp, psk+gcmp256, psk+tkip, psk+tkip+ccmp, psk+aes, psk+tkip+aes, psk+aes+tkip, psk+ccmp+tkip, psk2+ccmp, psk2+ccmp256, psk2+gcmp, psk2+gcmp256, psk2+tkip, psk2+tkip+ccmp, psk2+aes, psk2+tkip+aes, psk2+aes+tkip, psk2+ccmp+tkip, psk-mixed+ccmp, psk-mixed+ccmp256, psk-mixed+gcmp, psk-mixed+gcmp256, psk-mixed+tkip, psk-mixed+tkip+ccmp, psk-mixed+aes, psk-mixed+tkip+aes, psk-mixed+aes+tkip, psk-mixed+ccmp+tkip, sae+ccmp, sae+ccmp256, sae+gcmp, sae+gcmp256, sae+tkip, sae+tkip+ccmp, sae+aes, sae+tkip+aes, sae+aes+tkip, sae+ccmp+tkip, wpa+ccmp, wpa+ccmp256, wpa+gcmp, wpa+gcmp256, wpa+tkip, wpa+tkip+ccmp, wpa+aes, wpa+tkip+aes, wpa+aes+tkip, wpa+ccmp+tkip, wpa2+ccmp, wpa2+ccmp256, wpa2+gcmp, wpa2+gcmp256, wpa2+tkip, wpa2+tkip+ccmp, wpa2+aes, wpa2+tkip+aes, wpa2+aes+tkip, wpa2+ccmp+tkip, wpa-mixed+ccmp, wpa-mixed+ccmp256, wpa-mixed+gcmp, wpa-mixed+gcmp256, wpa-mixed+tkip, wpa-mixed+tkip+ccmp, wpa-mixed+aes, wpa-mixed+tkip+aes, wpa-mixed+aes+tkip, wpa-mixed+ccmp+tkip, wpa3+ccmp, wpa3+ccmp256, wpa3+gcmp, wpa3+gcmp256, wpa3+tkip, wpa3+tkip+ccmp, wpa3+aes, wpa3+tkip+aes, wpa3+aes+tkip, wpa3+ccmp+tkip, wpa3-mixed+ccmp, wpa3-mixed+ccmp256, wpa3-mixed+gcmp, wpa3-mixed+gcmp256, wpa3-mixed+tkip, wpa3-mixed+tkip+ccmp, wpa3-mixed+aes, wpa3-mixed+tkip+aes, wpa3-mixed+aes+tkip, wpa3-mixed+ccmp+tkip, wpa3-192+ccmp, wpa3-192+ccmp256, wpa3-192+gcmp, wpa3-192+gcmp256, wpa3-192+tkip, wpa3-192+tkip+ccmp, wpa3-192+aes, wpa3-192+tkip+aes, wpa3-192+aes+tkip, wpa3-192+ccmp+tkip, null. Reads \"none\" when unset.",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "ft_over_ds": {
-                "description": "802.11r over the distribution system instead of over the air Reads false when unset.",
+                "description": "802.11r over the distribution system instead of over the air. Reads false when unset.",
                 "type": [
                   "boolean",
                   "null"
@@ -14544,7 +14544,7 @@
                 ]
               },
               "hidden": {
-                "description": "Suppress SSID in beacon frames Reads false when unset.",
+                "description": "Suppress SSID in beacon frames. Reads false when unset.",
                 "type": [
                   "boolean",
                   "null"
@@ -14555,14 +14555,14 @@
                 "type": "string"
               },
               "ieee80211r": {
-                "description": "802.11r fast BSS transition between the access points of one mobility domain Reads false when unset.",
+                "description": "802.11r fast BSS transition between the access points of one mobility domain. Reads false when unset.",
                 "type": [
                   "boolean",
                   "null"
                 ]
               },
               "isolate": {
-                "description": "Block station-to-station traffic on this AP Reads false when unset.",
+                "description": "Block station-to-station traffic on this AP. Reads false when unset.",
                 "type": [
                   "boolean",
                   "null"
@@ -14605,7 +14605,7 @@
                 ]
               },
               "pmk_r1_push": {
-                "description": "Push the PMK-R1 to the other key holders instead of waiting for them to pull it Reads false when unset.",
+                "description": "Push the PMK-R1 to the other key holders instead of waiting for them to pull it. Reads false when unset.",
                 "type": [
                   "boolean",
                   "null"
@@ -14718,15 +14718,15 @@
                 ]
               },
               "disabled": {
-                "description": "Disable this iface at boot. wifi-scripts sets an SSID up only while it has a `mode`, the SSID and a radio that `device` names are enabled, and that radio has a `type`, and the daemons read its values only then. A write sets the SSID up when it enables the SSID on an enabled radio, or moves an enabled SSID from a radio that is off or missing to an enabled one. A move between two enabled radios is not checked. wireless/devices refuses a write that turns a radio on while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the other fields describe Reads false when unset.",
+                "description": "Disable this iface at boot. wifi-scripts sets an SSID up only while it has a `mode`, the SSID and a radio that `device` names are enabled, and that radio has a `type`, and the daemons read its values only then. A write sets the SSID up when it enables the SSID on an enabled radio, or moves an enabled SSID from a radio that is off or missing to an enabled one. A move between two enabled radios is not checked. wireless/devices refuses a write that turns a radio on while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the other fields describe. Reads false when unset.",
                 "type": "boolean"
               },
               "encryption": {
-                "description": "Security of the SSID. wifi-scripts sets up psk3 and psk3-mixed as sae and sae-mixed, and wpa-mixed as WPA and WPA2 with EAP. A forced cipher follows a `+`, as LuCI writes it. A write refuses wep with `conflict` unless the router sets WEP up. That needs the shell wifi-scripts, which OpenWrt builds only without `CONFIG_WIFI_SCRIPTS_UCODE`, and the daemon of the mode built with WEP: hostapd in mode ap, and wpa_supplicant in mode sta or adhoc. uapi asks `hostapd -vwep` or `wpa_supplicant -vwep`, as LuCI does. It refuses wep in mode mesh, which takes none. The ucode wifi-scripts, which OpenWrt builds by default, give the daemon no WEP key, and the SSID runs without encryption. The rule covers the wep-open and wep-shared that LuCI writes, and any stored value that starts with wep. A stored WEP value blocks every write of the SSID One of (may grow): none, wep, owe, psk, psk2, psk-mixed, sae, sae-mixed, wpa, wpa2, wpa3, wpa3-mixed, sae-compat, wpa3-192, psk3, psk3-mixed, wpa-mixed, wep-open, wep-shared, psk+ccmp, psk+ccmp256, psk+gcmp, psk+gcmp256, psk+tkip, psk+tkip+ccmp, psk+aes, psk+tkip+aes, psk+aes+tkip, psk+ccmp+tkip, psk2+ccmp, psk2+ccmp256, psk2+gcmp, psk2+gcmp256, psk2+tkip, psk2+tkip+ccmp, psk2+aes, psk2+tkip+aes, psk2+aes+tkip, psk2+ccmp+tkip, psk-mixed+ccmp, psk-mixed+ccmp256, psk-mixed+gcmp, psk-mixed+gcmp256, psk-mixed+tkip, psk-mixed+tkip+ccmp, psk-mixed+aes, psk-mixed+tkip+aes, psk-mixed+aes+tkip, psk-mixed+ccmp+tkip, sae+ccmp, sae+ccmp256, sae+gcmp, sae+gcmp256, sae+tkip, sae+tkip+ccmp, sae+aes, sae+tkip+aes, sae+aes+tkip, sae+ccmp+tkip, wpa+ccmp, wpa+ccmp256, wpa+gcmp, wpa+gcmp256, wpa+tkip, wpa+tkip+ccmp, wpa+aes, wpa+tkip+aes, wpa+aes+tkip, wpa+ccmp+tkip, wpa2+ccmp, wpa2+ccmp256, wpa2+gcmp, wpa2+gcmp256, wpa2+tkip, wpa2+tkip+ccmp, wpa2+aes, wpa2+tkip+aes, wpa2+aes+tkip, wpa2+ccmp+tkip, wpa-mixed+ccmp, wpa-mixed+ccmp256, wpa-mixed+gcmp, wpa-mixed+gcmp256, wpa-mixed+tkip, wpa-mixed+tkip+ccmp, wpa-mixed+aes, wpa-mixed+tkip+aes, wpa-mixed+aes+tkip, wpa-mixed+ccmp+tkip, wpa3+ccmp, wpa3+ccmp256, wpa3+gcmp, wpa3+gcmp256, wpa3+tkip, wpa3+tkip+ccmp, wpa3+aes, wpa3+tkip+aes, wpa3+aes+tkip, wpa3+ccmp+tkip, wpa3-mixed+ccmp, wpa3-mixed+ccmp256, wpa3-mixed+gcmp, wpa3-mixed+gcmp256, wpa3-mixed+tkip, wpa3-mixed+tkip+ccmp, wpa3-mixed+aes, wpa3-mixed+tkip+aes, wpa3-mixed+aes+tkip, wpa3-mixed+ccmp+tkip, wpa3-192+ccmp, wpa3-192+ccmp256, wpa3-192+gcmp, wpa3-192+gcmp256, wpa3-192+tkip, wpa3-192+tkip+ccmp, wpa3-192+aes, wpa3-192+tkip+aes, wpa3-192+aes+tkip, wpa3-192+ccmp+tkip. Reads \"none\" when unset.",
+                "description": "Security of the SSID. wifi-scripts sets up psk3 and psk3-mixed as sae and sae-mixed, and wpa-mixed as WPA and WPA2 with EAP. A forced cipher follows a `+`, as LuCI writes it. A write refuses wep with `conflict` unless the router sets WEP up. That needs the shell wifi-scripts, which OpenWrt builds only without `CONFIG_WIFI_SCRIPTS_UCODE`, and the daemon of the mode built with WEP: hostapd in mode ap, and wpa_supplicant in mode sta or adhoc. uapi asks `hostapd -vwep` or `wpa_supplicant -vwep`, as LuCI does. It refuses wep in mode mesh, which takes none. The ucode wifi-scripts, which OpenWrt builds by default, give the daemon no WEP key, and the SSID runs without encryption. The rule covers the wep-open and wep-shared that LuCI writes, and any stored value that starts with wep. A stored WEP value blocks every write of the SSID. One of (may grow): none, wep, owe, psk, psk2, psk-mixed, sae, sae-mixed, wpa, wpa2, wpa3, wpa3-mixed, sae-compat, wpa3-192, psk3, psk3-mixed, wpa-mixed, wep-open, wep-shared, psk+ccmp, psk+ccmp256, psk+gcmp, psk+gcmp256, psk+tkip, psk+tkip+ccmp, psk+aes, psk+tkip+aes, psk+aes+tkip, psk+ccmp+tkip, psk2+ccmp, psk2+ccmp256, psk2+gcmp, psk2+gcmp256, psk2+tkip, psk2+tkip+ccmp, psk2+aes, psk2+tkip+aes, psk2+aes+tkip, psk2+ccmp+tkip, psk-mixed+ccmp, psk-mixed+ccmp256, psk-mixed+gcmp, psk-mixed+gcmp256, psk-mixed+tkip, psk-mixed+tkip+ccmp, psk-mixed+aes, psk-mixed+tkip+aes, psk-mixed+aes+tkip, psk-mixed+ccmp+tkip, sae+ccmp, sae+ccmp256, sae+gcmp, sae+gcmp256, sae+tkip, sae+tkip+ccmp, sae+aes, sae+tkip+aes, sae+aes+tkip, sae+ccmp+tkip, wpa+ccmp, wpa+ccmp256, wpa+gcmp, wpa+gcmp256, wpa+tkip, wpa+tkip+ccmp, wpa+aes, wpa+tkip+aes, wpa+aes+tkip, wpa+ccmp+tkip, wpa2+ccmp, wpa2+ccmp256, wpa2+gcmp, wpa2+gcmp256, wpa2+tkip, wpa2+tkip+ccmp, wpa2+aes, wpa2+tkip+aes, wpa2+aes+tkip, wpa2+ccmp+tkip, wpa-mixed+ccmp, wpa-mixed+ccmp256, wpa-mixed+gcmp, wpa-mixed+gcmp256, wpa-mixed+tkip, wpa-mixed+tkip+ccmp, wpa-mixed+aes, wpa-mixed+tkip+aes, wpa-mixed+aes+tkip, wpa-mixed+ccmp+tkip, wpa3+ccmp, wpa3+ccmp256, wpa3+gcmp, wpa3+gcmp256, wpa3+tkip, wpa3+tkip+ccmp, wpa3+aes, wpa3+tkip+aes, wpa3+aes+tkip, wpa3+ccmp+tkip, wpa3-mixed+ccmp, wpa3-mixed+ccmp256, wpa3-mixed+gcmp, wpa3-mixed+gcmp256, wpa3-mixed+tkip, wpa3-mixed+tkip+ccmp, wpa3-mixed+aes, wpa3-mixed+tkip+aes, wpa3-mixed+aes+tkip, wpa3-mixed+ccmp+tkip, wpa3-192+ccmp, wpa3-192+ccmp256, wpa3-192+gcmp, wpa3-192+gcmp256, wpa3-192+tkip, wpa3-192+tkip+ccmp, wpa3-192+aes, wpa3-192+tkip+aes, wpa3-192+aes+tkip, wpa3-192+ccmp+tkip. Reads \"none\" when unset.",
                 "type": "string"
               },
               "ft_over_ds": {
-                "description": "802.11r over the distribution system instead of over the air Reads false when unset.",
+                "description": "802.11r over the distribution system instead of over the air. Reads false when unset.",
                 "type": "boolean"
               },
               "ft_psk_generate_local": {
@@ -14737,7 +14737,7 @@
                 ]
               },
               "hidden": {
-                "description": "Suppress SSID in beacon frames Reads false when unset.",
+                "description": "Suppress SSID in beacon frames. Reads false when unset.",
                 "type": "boolean"
               },
               "id": {
@@ -14745,11 +14745,11 @@
                 "type": "string"
               },
               "ieee80211r": {
-                "description": "802.11r fast BSS transition between the access points of one mobility domain Reads false when unset.",
+                "description": "802.11r fast BSS transition between the access points of one mobility domain. Reads false when unset.",
                 "type": "boolean"
               },
               "isolate": {
-                "description": "Block station-to-station traffic on this AP Reads false when unset.",
+                "description": "Block station-to-station traffic on this AP. Reads false when unset.",
                 "type": "boolean"
               },
               "key": {
@@ -14789,7 +14789,7 @@
                 ]
               },
               "pmk_r1_push": {
-                "description": "Push the PMK-R1 to the other key holders instead of waiting for them to pull it Reads false when unset.",
+                "description": "Push the PMK-R1 to the other key holders instead of waiting for them to pull it. Reads false when unset.",
                 "type": "boolean"
               },
               "r0_key_lifetime": {
@@ -14873,15 +14873,15 @@
             ]
           },
           "disabled": {
-            "description": "Disable this iface at boot. wifi-scripts sets an SSID up only while it has a `mode`, the SSID and a radio that `device` names are enabled, and that radio has a `type`, and the daemons read its values only then. A write sets the SSID up when it enables the SSID on an enabled radio, or moves an enabled SSID from a radio that is off or missing to an enabled one. A move between two enabled radios is not checked. wireless/devices refuses a write that turns a radio on while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the other fields describe Reads false when unset.",
+            "description": "Disable this iface at boot. wifi-scripts sets an SSID up only while it has a `mode`, the SSID and a radio that `device` names are enabled, and that radio has a `type`, and the daemons read its values only then. A write sets the SSID up when it enables the SSID on an enabled radio, or moves an enabled SSID from a radio that is off or missing to an enabled one. A move between two enabled radios is not checked. wireless/devices refuses a write that turns a radio on while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the other fields describe. Reads false when unset.",
             "type": "boolean"
           },
           "encryption": {
-            "description": "Security of the SSID. wifi-scripts sets up psk3 and psk3-mixed as sae and sae-mixed, and wpa-mixed as WPA and WPA2 with EAP. A forced cipher follows a `+`, as LuCI writes it. A write refuses wep with `conflict` unless the router sets WEP up. That needs the shell wifi-scripts, which OpenWrt builds only without `CONFIG_WIFI_SCRIPTS_UCODE`, and the daemon of the mode built with WEP: hostapd in mode ap, and wpa_supplicant in mode sta or adhoc. uapi asks `hostapd -vwep` or `wpa_supplicant -vwep`, as LuCI does. It refuses wep in mode mesh, which takes none. The ucode wifi-scripts, which OpenWrt builds by default, give the daemon no WEP key, and the SSID runs without encryption. The rule covers the wep-open and wep-shared that LuCI writes, and any stored value that starts with wep. A stored WEP value blocks every write of the SSID One of (may grow): none, wep, owe, psk, psk2, psk-mixed, sae, sae-mixed, wpa, wpa2, wpa3, wpa3-mixed, sae-compat, wpa3-192, psk3, psk3-mixed, wpa-mixed, wep-open, wep-shared, psk+ccmp, psk+ccmp256, psk+gcmp, psk+gcmp256, psk+tkip, psk+tkip+ccmp, psk+aes, psk+tkip+aes, psk+aes+tkip, psk+ccmp+tkip, psk2+ccmp, psk2+ccmp256, psk2+gcmp, psk2+gcmp256, psk2+tkip, psk2+tkip+ccmp, psk2+aes, psk2+tkip+aes, psk2+aes+tkip, psk2+ccmp+tkip, psk-mixed+ccmp, psk-mixed+ccmp256, psk-mixed+gcmp, psk-mixed+gcmp256, psk-mixed+tkip, psk-mixed+tkip+ccmp, psk-mixed+aes, psk-mixed+tkip+aes, psk-mixed+aes+tkip, psk-mixed+ccmp+tkip, sae+ccmp, sae+ccmp256, sae+gcmp, sae+gcmp256, sae+tkip, sae+tkip+ccmp, sae+aes, sae+tkip+aes, sae+aes+tkip, sae+ccmp+tkip, wpa+ccmp, wpa+ccmp256, wpa+gcmp, wpa+gcmp256, wpa+tkip, wpa+tkip+ccmp, wpa+aes, wpa+tkip+aes, wpa+aes+tkip, wpa+ccmp+tkip, wpa2+ccmp, wpa2+ccmp256, wpa2+gcmp, wpa2+gcmp256, wpa2+tkip, wpa2+tkip+ccmp, wpa2+aes, wpa2+tkip+aes, wpa2+aes+tkip, wpa2+ccmp+tkip, wpa-mixed+ccmp, wpa-mixed+ccmp256, wpa-mixed+gcmp, wpa-mixed+gcmp256, wpa-mixed+tkip, wpa-mixed+tkip+ccmp, wpa-mixed+aes, wpa-mixed+tkip+aes, wpa-mixed+aes+tkip, wpa-mixed+ccmp+tkip, wpa3+ccmp, wpa3+ccmp256, wpa3+gcmp, wpa3+gcmp256, wpa3+tkip, wpa3+tkip+ccmp, wpa3+aes, wpa3+tkip+aes, wpa3+aes+tkip, wpa3+ccmp+tkip, wpa3-mixed+ccmp, wpa3-mixed+ccmp256, wpa3-mixed+gcmp, wpa3-mixed+gcmp256, wpa3-mixed+tkip, wpa3-mixed+tkip+ccmp, wpa3-mixed+aes, wpa3-mixed+tkip+aes, wpa3-mixed+aes+tkip, wpa3-mixed+ccmp+tkip, wpa3-192+ccmp, wpa3-192+ccmp256, wpa3-192+gcmp, wpa3-192+gcmp256, wpa3-192+tkip, wpa3-192+tkip+ccmp, wpa3-192+aes, wpa3-192+tkip+aes, wpa3-192+aes+tkip, wpa3-192+ccmp+tkip. Reads \"none\" when unset.",
+            "description": "Security of the SSID. wifi-scripts sets up psk3 and psk3-mixed as sae and sae-mixed, and wpa-mixed as WPA and WPA2 with EAP. A forced cipher follows a `+`, as LuCI writes it. A write refuses wep with `conflict` unless the router sets WEP up. That needs the shell wifi-scripts, which OpenWrt builds only without `CONFIG_WIFI_SCRIPTS_UCODE`, and the daemon of the mode built with WEP: hostapd in mode ap, and wpa_supplicant in mode sta or adhoc. uapi asks `hostapd -vwep` or `wpa_supplicant -vwep`, as LuCI does. It refuses wep in mode mesh, which takes none. The ucode wifi-scripts, which OpenWrt builds by default, give the daemon no WEP key, and the SSID runs without encryption. The rule covers the wep-open and wep-shared that LuCI writes, and any stored value that starts with wep. A stored WEP value blocks every write of the SSID. One of (may grow): none, wep, owe, psk, psk2, psk-mixed, sae, sae-mixed, wpa, wpa2, wpa3, wpa3-mixed, sae-compat, wpa3-192, psk3, psk3-mixed, wpa-mixed, wep-open, wep-shared, psk+ccmp, psk+ccmp256, psk+gcmp, psk+gcmp256, psk+tkip, psk+tkip+ccmp, psk+aes, psk+tkip+aes, psk+aes+tkip, psk+ccmp+tkip, psk2+ccmp, psk2+ccmp256, psk2+gcmp, psk2+gcmp256, psk2+tkip, psk2+tkip+ccmp, psk2+aes, psk2+tkip+aes, psk2+aes+tkip, psk2+ccmp+tkip, psk-mixed+ccmp, psk-mixed+ccmp256, psk-mixed+gcmp, psk-mixed+gcmp256, psk-mixed+tkip, psk-mixed+tkip+ccmp, psk-mixed+aes, psk-mixed+tkip+aes, psk-mixed+aes+tkip, psk-mixed+ccmp+tkip, sae+ccmp, sae+ccmp256, sae+gcmp, sae+gcmp256, sae+tkip, sae+tkip+ccmp, sae+aes, sae+tkip+aes, sae+aes+tkip, sae+ccmp+tkip, wpa+ccmp, wpa+ccmp256, wpa+gcmp, wpa+gcmp256, wpa+tkip, wpa+tkip+ccmp, wpa+aes, wpa+tkip+aes, wpa+aes+tkip, wpa+ccmp+tkip, wpa2+ccmp, wpa2+ccmp256, wpa2+gcmp, wpa2+gcmp256, wpa2+tkip, wpa2+tkip+ccmp, wpa2+aes, wpa2+tkip+aes, wpa2+aes+tkip, wpa2+ccmp+tkip, wpa-mixed+ccmp, wpa-mixed+ccmp256, wpa-mixed+gcmp, wpa-mixed+gcmp256, wpa-mixed+tkip, wpa-mixed+tkip+ccmp, wpa-mixed+aes, wpa-mixed+tkip+aes, wpa-mixed+aes+tkip, wpa-mixed+ccmp+tkip, wpa3+ccmp, wpa3+ccmp256, wpa3+gcmp, wpa3+gcmp256, wpa3+tkip, wpa3+tkip+ccmp, wpa3+aes, wpa3+tkip+aes, wpa3+aes+tkip, wpa3+ccmp+tkip, wpa3-mixed+ccmp, wpa3-mixed+ccmp256, wpa3-mixed+gcmp, wpa3-mixed+gcmp256, wpa3-mixed+tkip, wpa3-mixed+tkip+ccmp, wpa3-mixed+aes, wpa3-mixed+tkip+aes, wpa3-mixed+aes+tkip, wpa3-mixed+ccmp+tkip, wpa3-192+ccmp, wpa3-192+ccmp256, wpa3-192+gcmp, wpa3-192+gcmp256, wpa3-192+tkip, wpa3-192+tkip+ccmp, wpa3-192+aes, wpa3-192+tkip+aes, wpa3-192+aes+tkip, wpa3-192+ccmp+tkip. Reads \"none\" when unset.",
             "type": "string"
           },
           "ft_over_ds": {
-            "description": "802.11r over the distribution system instead of over the air Reads false when unset.",
+            "description": "802.11r over the distribution system instead of over the air. Reads false when unset.",
             "type": "boolean"
           },
           "ft_psk_generate_local": {
@@ -14892,7 +14892,7 @@
             ]
           },
           "hidden": {
-            "description": "Suppress SSID in beacon frames Reads false when unset.",
+            "description": "Suppress SSID in beacon frames. Reads false when unset.",
             "type": "boolean"
           },
           "id": {
@@ -14900,11 +14900,11 @@
             "type": "string"
           },
           "ieee80211r": {
-            "description": "802.11r fast BSS transition between the access points of one mobility domain Reads false when unset.",
+            "description": "802.11r fast BSS transition between the access points of one mobility domain. Reads false when unset.",
             "type": "boolean"
           },
           "isolate": {
-            "description": "Block station-to-station traffic on this AP Reads false when unset.",
+            "description": "Block station-to-station traffic on this AP. Reads false when unset.",
             "type": "boolean"
           },
           "key": {
@@ -14944,7 +14944,7 @@
             ]
           },
           "pmk_r1_push": {
-            "description": "Push the PMK-R1 to the other key holders instead of waiting for them to pull it Reads false when unset.",
+            "description": "Push the PMK-R1 to the other key holders instead of waiting for them to pull it. Reads false when unset.",
             "type": "boolean"
           },
           "r0_key_lifetime": {
