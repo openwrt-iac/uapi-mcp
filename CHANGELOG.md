@@ -6,6 +6,13 @@ follows Keep a Changelog.
 
 ## [Unreleased]
 
+### Fixed
+- **A folded enum or default is a sentence of its own.** When the uapi text of a field ends
+  without a period, the generator now adds one before `Reads <value> when unset.` or
+  `One of (may grow): ...`. Before, the agent read "Bring this interface up at boot Reads
+  true when unset.". Only the descriptions of 41 tools change, and the requests and the
+  results do not change. (#21)
+
 ## [4.1.1] - 2026-12-10
 
 Tracks uapi 4.1.1, from the spec of the uapi v4.1.1 tag. The catalog keeps 272 tools,

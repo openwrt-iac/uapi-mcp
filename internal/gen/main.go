@@ -474,10 +474,17 @@ func (so *softener) softenValue(v any, resolving []string) (any, error) {
 }
 
 func appendDescription(node map[string]any, text string) {
-	if d, ok := node["description"].(string); ok && d != "" {
-		node["description"] = d + " " + text
-	} else {
+	d, _ := node["description"].(string)
+	d = strings.TrimSpace(d)
+	switch {
+	case d == "":
 		node["description"] = text
+	case strings.HasSuffix(d, ".") || strings.HasSuffix(d, "!") || strings.HasSuffix(d, "?"):
+		node["description"] = d + " " + text
+	default:
+		// Some spec texts end without a period, and the folded sentence would
+		// run into them: "up at boot Reads true when unset."
+		node["description"] = d + ". " + text
 	}
 }
 
