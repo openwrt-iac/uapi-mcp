@@ -6,6 +6,12 @@ follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [4.2.0] - 2027-01-01
+
+Tracks uapi 4.2.0, from the spec of the uapi v4.2.0 tag. The catalog keeps 272 tools,
+and 20 write tools take the new firewall, dhcp and wireless fields. A router on uapi 4.1
+refuses these fields. A folded enum or default is now a sentence of its own.
+
 ### Added
 - **The catalog comes from the uapi 4.2.0 spec.** It keeps 272 tools, and 20 tools take
   new fields, with the descriptions of uapi:
