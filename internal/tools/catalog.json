@@ -253,6 +253,16 @@
       "input": {
         "additionalProperties": true,
         "properties": {
+          "addnhosts": {
+            "description": "Paths of more hosts files, or of directories of them, that dnsmasq reads and answers from. The jail of dnsmasq gets each path read-only. dnsmasq.init splits a path at whitespace and expands `*`, `?` and `[` for the jail, so a write refuses them. dnsmasq.init passes only the entries of a list, so a stored option reads as null.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "address": {
             "description": "Fixed answers, each a dnsmasq `address`, such as `/example.lan/192.0.2.1`, the uci `list address`. dnsmasq.init passes only the entries of a list, so a stored `option address`, which dnsmasq ignores, reads as null. A write that sends a list stores the list in its place.",
             "items": {
@@ -263,10 +273,27 @@
               "null"
             ]
           },
+          "allservers": {
+            "description": "Send each query to all upstream servers, and answer with the first reply. Reads false when unset.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "authoritative": {
             "description": "Reads true when unset.",
             "type": [
               "boolean",
+              "null"
+            ]
+          },
+          "bogusnxdomain": {
+            "description": "Addresses, each with an optional prefix length, that turn an upstream answer that holds one into a name that does not exist. dnsmasq does not start with an entry that is no address. dnsmasq.init passes only the entries of a list, so a stored option reads as null.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
               "null"
             ]
           },
@@ -278,6 +305,13 @@
             ]
           },
           "cachesize": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "dnsforwardmax": {
+            "description": "DNS queries that can wait for an upstream server at the same time. dnsmasq takes 150 when it is unset. With 0, dnsmasq refuses every query that it would send upstream.",
             "type": [
               "integer",
               "null"
@@ -296,8 +330,29 @@
               "null"
             ]
           },
+          "ednspacket_max": {
+            "description": "Largest EDNS UDP packet in bytes that dnsmasq takes and announces. dnsmasq takes 1232 when it is unset, and a value below 512 as 512. dnsmasq keeps only the low 16 bits of a stored value above 65535.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "expandhosts": {
             "description": "Reads false when unset.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "filter_a": {
+            "description": "Remove the IPv4 addresses (A) from the answers. A client without IPv6 then reaches no name. Reads false when unset.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "filter_aaaa": {
+            "description": "Remove the IPv6 addresses (AAAA) from the answers. With `filter_a` too, no answer holds an address. Reads false when unset.",
             "type": [
               "boolean",
               "null"
@@ -316,9 +371,29 @@
               "null"
             ]
           },
+          "interface": {
+            "description": "The only interfaces on which dnsmasq answers DNS and DHCP, besides loopback, each a `network/interfaces` id or a device name, where a final `*` matches any ending. Unset, dnsmasq answers on all. A list without `lan` leaves the LAN without DNS and DHCP, and so does a list that holds only names that do not exist. dnsmasq.init passes only the entries of a list, so a stored option reads as null.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "leasefile": {
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "listen_address": {
+            "description": "The only addresses on which dnsmasq answers DNS and DHCP, besides the interfaces of `interface`. A list without the LAN address of the router leaves the LAN without DNS and DHCP, and without `127.0.0.1` the router itself has none, unless `interface` holds an entry. dnsmasq does not start with an entry that is no address. An IPv6 address takes no `%` zone. dnsmasq.init passes only the entries of a list, so a stored option reads as null.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
               "null"
             ]
           },
@@ -326,6 +401,55 @@
             "description": "Local domain pattern (e.g. /lan/) resolved authoritatively",
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "localise_queries": {
+            "description": "When a name of a hosts file has several IPv4 addresses, answer only the ones in the subnet of the interface that the query came in on, if there is one. The stock config sets it. Reads false when unset.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "localservice": {
+            "description": "Answer only DNS clients whose address is in a subnet of the router. The stock config sets it. dnsmasq ignores it when `interface`, `notinterface` or `listen_address` holds an entry. Reads false when unset.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "logqueries": {
+            "description": "Write each DNS query to syslog, with the address of the client. The log then holds the names that each client looks up, and older lines leave it sooner. Reads false when unset.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "max_cache_ttl": {
+            "description": "Seconds that dnsmasq keeps an answer in its cache at most. 0 or unset sets no limit.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "min_cache_ttl": {
+            "description": "Seconds that dnsmasq keeps an answer in its cache at least, for an answer with a shorter TTL. dnsmasq takes a value above 3600 as 3600, and wins over `max_cache_ttl` with it. 0 or unset keeps the TTL.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "nohosts": {
+            "description": "Do not read `/etc/hosts`. The hosts files of `addnhosts` and of dnsmasq.init are still read. Reads false when unset.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "nonegcache": {
+            "description": "Do not cache negative answers, such as for a name that does not exist. Reads false when unset.",
+            "type": [
+              "boolean",
               "null"
             ]
           },
@@ -343,6 +467,16 @@
               "null"
             ]
           },
+          "notinterface": {
+            "description": "Interfaces on which dnsmasq answers neither DNS nor DHCP, each a `network/interfaces` id or a device name, where a final `*` matches any ending. It wins over `interface`. An entry `lan` leaves the LAN without DNS and DHCP, and `loopback` leaves the router itself without dnsmasq. dnsmasq.init passes only the entries of a list, so a stored option reads as null.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "port": {
             "description": "DNS port. 0 turns the DNS server of dnsmasq off, as next to another resolver",
             "type": [
@@ -350,8 +484,32 @@
               "null"
             ]
           },
+          "queryport": {
+            "description": "Source port of every query to an upstream server. Unset, dnsmasq takes a random port for each, which protects against forged answers. 0 takes one port that the system chooses, without that protection. It must differ from `port`, which is 53 when it is unset, because dnsmasq otherwise forwards no query.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "readethers": {
             "description": "Reads true when unset.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "rebind_domain": {
+            "description": "Domains whose upstream answers can hold a private address, each a dnsmasq `rebind-domain-ok`: a name such as `example.lan`, or several as `/a.lan/b.lan/`. A name covers its subdomains. dnsmasq.init reads it only while `rebind_protection` is true. A name of more than 253 characters, with a label of more than 63 or with a character outside ASCII is an error of the section, because dnsmasq crashes on the next query with it. Write such a name in its `xn--` form. dnsmasq.init passes only the entries of a list, so a stored option reads as null.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "rebind_localhost": {
+            "description": "Let an upstream answer in 127.0.0.0/8 or ::1 pass the rebind protection, as a DNS blocklist service (RBL) needs. dnsmasq.init reads it only while `rebind_protection` is true. Reads false when unset.",
             "type": [
               "boolean",
               "null"
@@ -377,6 +535,13 @@
             },
             "type": [
               "array",
+              "null"
+            ]
+          },
+          "strictorder": {
+            "description": "Ask the upstream servers in the order in which the resolv file lists them, not first the ones that answered last. Reads false when unset.",
+            "type": [
+              "boolean",
               "null"
             ]
           }
@@ -1115,7 +1280,7 @@
     },
     {
       "tool": "dhcp_odhcpd_merge",
-      "summary": "Merge-patch by default; `application/json-patch+json` selects RFC 6902 ops.\n\nThis tool sends the body as application/json (RFC 7396 merge-patch); it cannot send RFC 6902 JSON Patch.\n\nHTTP PATCH /dhcp/odhcpd",
+      "summary": "Merge-patch by default; `application/json-patch+json` selects RFC 6902 ops.\n\nuapi reads and writes the first `config odhcpd` section. unbound of OpenWrt 25.12 reads this section, and dnsmasq.init reads it when it is named `odhcpd`, as in the stock config. odhcpd reads each `config odhcpd` section in order, and a value of a later section that it can convert overrides this one. A write of such a field answers 2xx, and odhcpd keeps the value of the later section. `GET /uapi/diagnostics?validate=1` lists each field that a later section sets.\n\nThis tool sends the body as application/json (RFC 7396 merge-patch); it cannot send RFC 6902 JSON Patch.\n\nHTTP PATCH /dhcp/odhcpd",
       "method": "PATCH",
       "path": "/dhcp/odhcpd",
       "bodyKind": "flat",
@@ -1123,6 +1288,13 @@
         "additionalProperties": true,
         "properties": {
           "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "leasedir": {
+            "description": "Directory where odhcpd of OpenWrt main writes the lease file `odhcpd.leases.\u003cinterface\u003e` of each interface that it serves as `server`, since 2026-12-05. odhcpd makes the directory, rewrites a file at each lease change, and moves the files at a reload when the directory changes. With no option, odhcpd writes no lease file. The upgrade sets `/tmp/odhcpd/leases` in the section named `odhcpd` when it has none, and so does a new config. When odhcpd runs in its jail as the user `odhcpd`, the init script gives the directory to odhcpd only for an absolute path whose directories are root's, and logs an error for another one, where odhcpd cannot write. LuCI offers the field as `Lease directory`. odhcpd of OpenWrt 25.12 ignores it and writes `leasefile`",
             "type": [
               "string",
               "null"
@@ -1162,7 +1334,7 @@
     },
     {
       "tool": "dhcp_odhcpd_read",
-      "summary": "Conditional GET via If-None-Match (or ?if_none_match=).\n\nHTTP GET /dhcp/odhcpd",
+      "summary": "Conditional GET via If-None-Match (or ?if_none_match=).\n\nuapi reads and writes the first `config odhcpd` section. unbound of OpenWrt 25.12 reads this section, and dnsmasq.init reads it when it is named `odhcpd`, as in the stock config. odhcpd reads each `config odhcpd` section in order, and a value of a later section that it can convert overrides this one. A write of such a field answers 2xx, and odhcpd keeps the value of the later section. `GET /uapi/diagnostics?validate=1` lists each field that a later section sets.\n\nHTTP GET /dhcp/odhcpd",
       "method": "GET",
       "path": "/dhcp/odhcpd",
       "input": {
@@ -1255,6 +1427,37 @@
                   "null"
                 ]
               },
+              "dhcpv6_pd": {
+                "description": "Whether the DHCPv6 server of odhcpd delegates prefixes to clients. odhcpd reads only `1`, `true`, `0` and `false`, and takes the default for any other value, as for `master`, `ndproxy_routing`, `ndproxy_slave` and `dns_service`. Reads true when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "dhcpv6_pd_min_len": {
+                "description": "Shortest prefix length, so the largest prefix, that odhcpd delegates to a client. A client that asks for a shorter length gets this one. null gives 62. 0 sets no limit, and LuCI takes 1 to 64.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "dnr": {
+                "description": "Encrypted DNS servers that odhcpd announces over RA, DHCPv6 and, when it serves it, DHCPv4 (RFC 9463). Each entry is `\u003cpriority\u003e \u003cdomain name\u003e [\u003caddress\u003e,\u003caddress\u003e [\u003cparameter\u003e=\u003cvalue\u003e ...]]`, such as `100 dns.example.com 2001:db8::53,192.0.2.53 alpn=doq port=853`. The priority is 1 to 65535. `_lifetime=\u003cseconds\u003e` sets the lifetime of the server. odhcpd logs an error for an entry that it cannot parse, and announces the others. A stored option reads as its words, as odhcpd and LuCI take it.",
+                "items": {
+                  "type": "string"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "dns_service": {
+                "description": "Whether odhcpd announces the address of the router as IPv6 DNS server. It matters only without the option `dns`, which uapi does not model. Reads true when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
               "domain": {
                 "description": "DNS search domains that dnsmasq or odhcpd announces over DHCPv6 and RA, separated by spaces. A list that LuCI stores reads as its entries joined with spaces.",
                 "type": [
@@ -1293,6 +1496,13 @@
                   "null"
                 ]
               },
+              "ipv6_only_preferred": {
+                "description": "Seconds that a DHCPv4 client that can work without IPv4 waits before it asks for an address again (RFC 8925). 0 or null does not send the option. odhcpd raises 1 to 299 to 300, and LuCI takes 0 or 300 to 86400. odhcpd sends it only when it serves DHCPv4, which needs `maindhcp` of `dhcp/odhcpd`. dnsmasq ignores it.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
               "leasetime": {
                 "description": "Lease time: a number of seconds, or with a suffix s, m, h, d or w, or infinite, or deprecated, as LuCI writes it. dnsmasq also reads an upper-case suffix, which odhcpd refuses, so a write takes only M of those, as before. A year suffix stops dnsmasq",
                 "type": [
@@ -1303,6 +1513,51 @@
               "limit": {
                 "type": [
                   "integer",
+                  "null"
+                ]
+              },
+              "master": {
+                "description": "Whether this interface is the upstream side from which odhcpd relays RA and DHCPv6 and proxies NDP to the other interfaces. `ra` and `dhcpv6` must be `relay` or `hybrid` here to relay. odhcpd sends no router advertisements of its own on such an interface. LuCI lets only one section set it, and uapi does not check that. Reads false when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "max_preferred_lifetime": {
+                "description": "Upper limit for the preferred lifetime of the prefixes that odhcpd announces, as a string such as `2700`, `45m` or `infinite`: seconds, or a number with a suffix s, m, h, d or w. null gives `45m`. odhcpd raises a value below 60 seconds to 60, and takes the default for a value that it cannot parse.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "max_valid_lifetime": {
+                "description": "Upper limit for the valid lifetime of the prefixes that odhcpd announces, in the form of `max_preferred_lifetime`. null gives `90m`. odhcpd lowers a preferred lifetime above the valid one to it. A write refuses one below `ra_mininterval`, with which odhcpd stops its periodic router advertisements.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ndproxy_routing": {
+                "description": "Whether odhcpd adds routes to the IPv6 neighbours that it proxies. It matters only with the option `ndp`, which uapi does not model. Reads true when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "ndproxy_slave": {
+                "description": "Whether this interface is an external NDP proxy slave of odhcpd. It matters only with the option `ndp`, which uapi does not model. Reads false when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "ntp": {
+                "description": "NTP servers that odhcpd announces, each an IPv4 address, an IPv6 address or a host name. It sends the IPv6 addresses and the names over DHCPv6, and the IPv4 addresses only over DHCPv4. With null, a version of odhcpd after 2026-12-05 announces the address of the router when its NTP server serves the interface. A write refuses `0.0.0.0` and `::`, for which odhcpd drops the whole interface, and LuCI takes them. dnsmasq ignores the option.",
+                "items": {
+                  "type": "string"
+                },
+                "type": [
+                  "array",
                   "null"
                 ]
               },
@@ -1328,6 +1583,69 @@
                 },
                 "type": [
                   "array",
+                  "null"
+                ]
+              },
+              "ra_hoplimit": {
+                "description": "Hop limit in the router advertisements of odhcpd. 0 or null gives the hop limit of the interface.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ra_lifetime": {
+                "description": "Router lifetime in the router advertisements of odhcpd, in seconds. 0 says that this router is no default router. null gives 2700. odhcpd raises another value below `ra_maxinterval` to it. Some old hosts ignore a lifetime above 9000. dnsmasq ignores it and sends 7200.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ra_maxinterval": {
+                "description": "Longest time between two unsolicited router advertisements of odhcpd, in seconds. null gives 600. odhcpd raises a value below 4 to 4, and lowers one that is too large for a router lifetime. A write refuses a value below 200 without a `ra_mininterval`: odhcpd keeps the 200 of an unset one, and then stops its periodic advertisements.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ra_mininterval": {
+                "description": "Shortest time between two unsolicited router advertisements of odhcpd, in seconds. null gives 200, whatever `ra_maxinterval` holds, so a write needs a value with a `ra_maxinterval` or a `max_valid_lifetime` below 200 seconds. odhcpd raises a value below 3 to 3, and lowers one above three quarters of `ra_maxinterval` to that.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ra_mtu": {
+                "description": "MTU in the router advertisements of odhcpd. null gives the MTU of the interface, and odhcpd lowers a larger value to it.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ra_pref64": {
+                "description": "NAT64 prefix that odhcpd announces in its router advertisements (RFC 8781), such as `64:ff9b::/96`. RFC 8781 has only the lengths 96, 64, 56, 48, 40 and 32, and odhcpd announces no prefix of another length. LuCI takes any length. null announces none.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ra_preference": {
+                "description": "Preference of this router in its router advertisements, for a client that hears several routers: `low`, `medium` or `high`. null gives `medium`. odhcpd takes these words and `default`, which is `medium`, and gives `medium` for any other value. dnsmasq.init reads the option too, for the router advertisements that dnsmasq sends in place of odhcpd, and there any value that holds `high` or `low` is that preference. One of (may grow): low, medium, high, null.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ra_reachabletime": {
+                "description": "Reachable time in the router advertisements of odhcpd, in milliseconds: how long a client takes a neighbour as reachable after it confirmed it. 0 or null leaves it unspecified.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ra_retranstime": {
+                "description": "Retransmission time in the router advertisements of odhcpd, in milliseconds: how long a client waits between two neighbour solicitations. 0 or null leaves it unspecified.",
+                "type": [
+                  "integer",
                   "null"
                 ]
               },
@@ -1421,6 +1739,31 @@
                   "null"
                 ]
               },
+              "dhcpv6_pd": {
+                "description": "Whether the DHCPv6 server of odhcpd delegates prefixes to clients. odhcpd reads only `1`, `true`, `0` and `false`, and takes the default for any other value, as for `master`, `ndproxy_routing`, `ndproxy_slave` and `dns_service`. Reads true when unset.",
+                "type": "boolean"
+              },
+              "dhcpv6_pd_min_len": {
+                "description": "Shortest prefix length, so the largest prefix, that odhcpd delegates to a client. A client that asks for a shorter length gets this one. null gives 62. 0 sets no limit, and LuCI takes 1 to 64.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "dnr": {
+                "description": "Encrypted DNS servers that odhcpd announces over RA, DHCPv6 and, when it serves it, DHCPv4 (RFC 9463). Each entry is `\u003cpriority\u003e \u003cdomain name\u003e [\u003caddress\u003e,\u003caddress\u003e [\u003cparameter\u003e=\u003cvalue\u003e ...]]`, such as `100 dns.example.com 2001:db8::53,192.0.2.53 alpn=doq port=853`. The priority is 1 to 65535. `_lifetime=\u003cseconds\u003e` sets the lifetime of the server. odhcpd logs an error for an entry that it cannot parse, and announces the others. A stored option reads as its words, as odhcpd and LuCI take it.",
+                "items": {
+                  "type": "string"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "dns_service": {
+                "description": "Whether odhcpd announces the address of the router as IPv6 DNS server. It matters only without the option `dns`, which uapi does not model. Reads true when unset.",
+                "type": "boolean"
+              },
               "domain": {
                 "description": "DNS search domains that dnsmasq or odhcpd announces over DHCPv6 and RA, separated by spaces. A list that LuCI stores reads as its entries joined with spaces.",
                 "type": [
@@ -1450,6 +1793,13 @@
                   "null"
                 ]
               },
+              "ipv6_only_preferred": {
+                "description": "Seconds that a DHCPv4 client that can work without IPv4 waits before it asks for an address again (RFC 8925). 0 or null does not send the option. odhcpd raises 1 to 299 to 300, and LuCI takes 0 or 300 to 86400. odhcpd sends it only when it serves DHCPv4, which needs `maindhcp` of `dhcp/odhcpd`. dnsmasq ignores it.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
               "leasetime": {
                 "description": "Lease time: a number of seconds, or with a suffix s, m, h, d or w, or infinite, or deprecated, as LuCI writes it. dnsmasq also reads an upper-case suffix, which odhcpd refuses, so a write takes only M of those, as before. A year suffix stops dnsmasq",
                 "type": [
@@ -1460,6 +1810,42 @@
               "limit": {
                 "type": [
                   "integer",
+                  "null"
+                ]
+              },
+              "master": {
+                "description": "Whether this interface is the upstream side from which odhcpd relays RA and DHCPv6 and proxies NDP to the other interfaces. `ra` and `dhcpv6` must be `relay` or `hybrid` here to relay. odhcpd sends no router advertisements of its own on such an interface. LuCI lets only one section set it, and uapi does not check that. Reads false when unset.",
+                "type": "boolean"
+              },
+              "max_preferred_lifetime": {
+                "description": "Upper limit for the preferred lifetime of the prefixes that odhcpd announces, as a string such as `2700`, `45m` or `infinite`: seconds, or a number with a suffix s, m, h, d or w. null gives `45m`. odhcpd raises a value below 60 seconds to 60, and takes the default for a value that it cannot parse.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "max_valid_lifetime": {
+                "description": "Upper limit for the valid lifetime of the prefixes that odhcpd announces, in the form of `max_preferred_lifetime`. null gives `90m`. odhcpd lowers a preferred lifetime above the valid one to it. A write refuses one below `ra_mininterval`, with which odhcpd stops its periodic router advertisements.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ndproxy_routing": {
+                "description": "Whether odhcpd adds routes to the IPv6 neighbours that it proxies. It matters only with the option `ndp`, which uapi does not model. Reads true when unset.",
+                "type": "boolean"
+              },
+              "ndproxy_slave": {
+                "description": "Whether this interface is an external NDP proxy slave of odhcpd. It matters only with the option `ndp`, which uapi does not model. Reads false when unset.",
+                "type": "boolean"
+              },
+              "ntp": {
+                "description": "NTP servers that odhcpd announces, each an IPv4 address, an IPv6 address or a host name. It sends the IPv6 addresses and the names over DHCPv6, and the IPv4 addresses only over DHCPv4. With null, a version of odhcpd after 2026-12-05 announces the address of the router when its NTP server serves the interface. A write refuses `0.0.0.0` and `::`, for which odhcpd drops the whole interface, and LuCI takes them. dnsmasq ignores the option.",
+                "items": {
+                  "type": "string"
+                },
+                "type": [
+                  "array",
                   "null"
                 ]
               },
@@ -1485,6 +1871,69 @@
                 },
                 "type": [
                   "array",
+                  "null"
+                ]
+              },
+              "ra_hoplimit": {
+                "description": "Hop limit in the router advertisements of odhcpd. 0 or null gives the hop limit of the interface.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ra_lifetime": {
+                "description": "Router lifetime in the router advertisements of odhcpd, in seconds. 0 says that this router is no default router. null gives 2700. odhcpd raises another value below `ra_maxinterval` to it. Some old hosts ignore a lifetime above 9000. dnsmasq ignores it and sends 7200.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ra_maxinterval": {
+                "description": "Longest time between two unsolicited router advertisements of odhcpd, in seconds. null gives 600. odhcpd raises a value below 4 to 4, and lowers one that is too large for a router lifetime. A write refuses a value below 200 without a `ra_mininterval`: odhcpd keeps the 200 of an unset one, and then stops its periodic advertisements.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ra_mininterval": {
+                "description": "Shortest time between two unsolicited router advertisements of odhcpd, in seconds. null gives 200, whatever `ra_maxinterval` holds, so a write needs a value with a `ra_maxinterval` or a `max_valid_lifetime` below 200 seconds. odhcpd raises a value below 3 to 3, and lowers one above three quarters of `ra_maxinterval` to that.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ra_mtu": {
+                "description": "MTU in the router advertisements of odhcpd. null gives the MTU of the interface, and odhcpd lowers a larger value to it.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ra_pref64": {
+                "description": "NAT64 prefix that odhcpd announces in its router advertisements (RFC 8781), such as `64:ff9b::/96`. RFC 8781 has only the lengths 96, 64, 56, 48, 40 and 32, and odhcpd announces no prefix of another length. LuCI takes any length. null announces none.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ra_preference": {
+                "description": "Preference of this router in its router advertisements, for a client that hears several routers: `low`, `medium` or `high`. null gives `medium`. odhcpd takes these words and `default`, which is `medium`, and gives `medium` for any other value. dnsmasq.init reads the option too, for the router advertisements that dnsmasq sends in place of odhcpd, and there any value that holds `high` or `low` is that preference. One of (may grow): low, medium, high, null.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ra_reachabletime": {
+                "description": "Reachable time in the router advertisements of odhcpd, in milliseconds: how long a client takes a neighbour as reachable after it confirmed it. 0 or null leaves it unspecified.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ra_retranstime": {
+                "description": "Retransmission time in the router advertisements of odhcpd, in milliseconds: how long a client waits between two neighbour solicitations. 0 or null leaves it unspecified.",
+                "type": [
+                  "integer",
                   "null"
                 ]
               },
@@ -1549,6 +1998,31 @@
               "null"
             ]
           },
+          "dhcpv6_pd": {
+            "description": "Whether the DHCPv6 server of odhcpd delegates prefixes to clients. odhcpd reads only `1`, `true`, `0` and `false`, and takes the default for any other value, as for `master`, `ndproxy_routing`, `ndproxy_slave` and `dns_service`. Reads true when unset.",
+            "type": "boolean"
+          },
+          "dhcpv6_pd_min_len": {
+            "description": "Shortest prefix length, so the largest prefix, that odhcpd delegates to a client. A client that asks for a shorter length gets this one. null gives 62. 0 sets no limit, and LuCI takes 1 to 64.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "dnr": {
+            "description": "Encrypted DNS servers that odhcpd announces over RA, DHCPv6 and, when it serves it, DHCPv4 (RFC 9463). Each entry is `\u003cpriority\u003e \u003cdomain name\u003e [\u003caddress\u003e,\u003caddress\u003e [\u003cparameter\u003e=\u003cvalue\u003e ...]]`, such as `100 dns.example.com 2001:db8::53,192.0.2.53 alpn=doq port=853`. The priority is 1 to 65535. `_lifetime=\u003cseconds\u003e` sets the lifetime of the server. odhcpd logs an error for an entry that it cannot parse, and announces the others. A stored option reads as its words, as odhcpd and LuCI take it.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "dns_service": {
+            "description": "Whether odhcpd announces the address of the router as IPv6 DNS server. It matters only without the option `dns`, which uapi does not model. Reads true when unset.",
+            "type": "boolean"
+          },
           "domain": {
             "description": "DNS search domains that dnsmasq or odhcpd announces over DHCPv6 and RA, separated by spaces. A list that LuCI stores reads as its entries joined with spaces.",
             "type": [
@@ -1578,6 +2052,13 @@
               "null"
             ]
           },
+          "ipv6_only_preferred": {
+            "description": "Seconds that a DHCPv4 client that can work without IPv4 waits before it asks for an address again (RFC 8925). 0 or null does not send the option. odhcpd raises 1 to 299 to 300, and LuCI takes 0 or 300 to 86400. odhcpd sends it only when it serves DHCPv4, which needs `maindhcp` of `dhcp/odhcpd`. dnsmasq ignores it.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "leasetime": {
             "description": "Lease time: a number of seconds, or with a suffix s, m, h, d or w, or infinite, or deprecated, as LuCI writes it. dnsmasq also reads an upper-case suffix, which odhcpd refuses, so a write takes only M of those, as before. A year suffix stops dnsmasq",
             "type": [
@@ -1588,6 +2069,42 @@
           "limit": {
             "type": [
               "integer",
+              "null"
+            ]
+          },
+          "master": {
+            "description": "Whether this interface is the upstream side from which odhcpd relays RA and DHCPv6 and proxies NDP to the other interfaces. `ra` and `dhcpv6` must be `relay` or `hybrid` here to relay. odhcpd sends no router advertisements of its own on such an interface. LuCI lets only one section set it, and uapi does not check that. Reads false when unset.",
+            "type": "boolean"
+          },
+          "max_preferred_lifetime": {
+            "description": "Upper limit for the preferred lifetime of the prefixes that odhcpd announces, as a string such as `2700`, `45m` or `infinite`: seconds, or a number with a suffix s, m, h, d or w. null gives `45m`. odhcpd raises a value below 60 seconds to 60, and takes the default for a value that it cannot parse.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "max_valid_lifetime": {
+            "description": "Upper limit for the valid lifetime of the prefixes that odhcpd announces, in the form of `max_preferred_lifetime`. null gives `90m`. odhcpd lowers a preferred lifetime above the valid one to it. A write refuses one below `ra_mininterval`, with which odhcpd stops its periodic router advertisements.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ndproxy_routing": {
+            "description": "Whether odhcpd adds routes to the IPv6 neighbours that it proxies. It matters only with the option `ndp`, which uapi does not model. Reads true when unset.",
+            "type": "boolean"
+          },
+          "ndproxy_slave": {
+            "description": "Whether this interface is an external NDP proxy slave of odhcpd. It matters only with the option `ndp`, which uapi does not model. Reads false when unset.",
+            "type": "boolean"
+          },
+          "ntp": {
+            "description": "NTP servers that odhcpd announces, each an IPv4 address, an IPv6 address or a host name. It sends the IPv6 addresses and the names over DHCPv6, and the IPv4 addresses only over DHCPv4. With null, a version of odhcpd after 2026-12-05 announces the address of the router when its NTP server serves the interface. A write refuses `0.0.0.0` and `::`, for which odhcpd drops the whole interface, and LuCI takes them. dnsmasq ignores the option.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
               "null"
             ]
           },
@@ -1613,6 +2130,69 @@
             },
             "type": [
               "array",
+              "null"
+            ]
+          },
+          "ra_hoplimit": {
+            "description": "Hop limit in the router advertisements of odhcpd. 0 or null gives the hop limit of the interface.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ra_lifetime": {
+            "description": "Router lifetime in the router advertisements of odhcpd, in seconds. 0 says that this router is no default router. null gives 2700. odhcpd raises another value below `ra_maxinterval` to it. Some old hosts ignore a lifetime above 9000. dnsmasq ignores it and sends 7200.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ra_maxinterval": {
+            "description": "Longest time between two unsolicited router advertisements of odhcpd, in seconds. null gives 600. odhcpd raises a value below 4 to 4, and lowers one that is too large for a router lifetime. A write refuses a value below 200 without a `ra_mininterval`: odhcpd keeps the 200 of an unset one, and then stops its periodic advertisements.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ra_mininterval": {
+            "description": "Shortest time between two unsolicited router advertisements of odhcpd, in seconds. null gives 200, whatever `ra_maxinterval` holds, so a write needs a value with a `ra_maxinterval` or a `max_valid_lifetime` below 200 seconds. odhcpd raises a value below 3 to 3, and lowers one above three quarters of `ra_maxinterval` to that.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ra_mtu": {
+            "description": "MTU in the router advertisements of odhcpd. null gives the MTU of the interface, and odhcpd lowers a larger value to it.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ra_pref64": {
+            "description": "NAT64 prefix that odhcpd announces in its router advertisements (RFC 8781), such as `64:ff9b::/96`. RFC 8781 has only the lengths 96, 64, 56, 48, 40 and 32, and odhcpd announces no prefix of another length. LuCI takes any length. null announces none.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ra_preference": {
+            "description": "Preference of this router in its router advertisements, for a client that hears several routers: `low`, `medium` or `high`. null gives `medium`. odhcpd takes these words and `default`, which is `medium`, and gives `medium` for any other value. dnsmasq.init reads the option too, for the router advertisements that dnsmasq sends in place of odhcpd, and there any value that holds `high` or `low` is that preference. One of (may grow): low, medium, high, null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ra_reachabletime": {
+            "description": "Reachable time in the router advertisements of odhcpd, in milliseconds: how long a client takes a neighbour as reachable after it confirmed it. 0 or null leaves it unspecified.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ra_retranstime": {
+            "description": "Retransmission time in the router advertisements of odhcpd, in milliseconds: how long a client waits between two neighbour solicitations. 0 or null leaves it unspecified.",
+            "type": [
+              "integer",
               "null"
             ]
           },
@@ -2360,6 +2940,27 @@
             "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
             "type": "string"
           },
+          "limit": {
+            "description": "How many packets this NAT rule matches at most, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. A leading '!' matches only the packets above the rate. The packets that it does not match go on to the next rules.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit_burst": {
+            "description": "How many packets above `limit` match in a burst. Unset or 0, nft applies 5. It has no effect without `limit`. A read gives the number as fw4 parses it, so `0x10` reads 16. A stored value that is no integer reads null, and it is an error where it stops fw4 or nft.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "log": {
+            "description": "Log the packets that this NAT rule matches, as a string. `1`, `on`, `true` or `yes` log with the name of the NAT rule as the prefix, and LuCI writes `1`. `0`, `off`, `false` or `no` do not log. Any other value is the prefix itself, of at most 127 bytes and without a `$`, except before a digit, because nft would refuse the whole ruleset. A stored list reads null and is an error, because fw4 then skips the section.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "match": {
             "additionalProperties": true,
             "properties": {
@@ -2426,6 +3027,52 @@
                 "description": "Outbound (postrouting) zone this rule applies to. Unset matches all egress traffic",
                 "type": [
                   "string",
+                  "null"
+                ]
+              },
+              "start_date": {
+                "description": "Match from this moment on, a date as YYYY-MM-DD, from 1970 to 2038, or with a time as YYYY-MM-DDThh:mm:ss. The parts at the end are optional, and a missing one counts as the first month or day, or as 0.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "start_time": {
+                "description": "Match each day from this time on, a time of the day as hh:mm:ss, where the seconds and the minutes are optional.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "stop_date": {
+                "description": "Match up to this moment, a date as YYYY-MM-DD, from 1970 to 2038, or with a time as YYYY-MM-DDThh:mm:ss. The parts at the end are optional, and a missing one counts as the first month or day, or as 0. It must not be before `start_date`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "stop_time": {
+                "description": "Match each day up to this time, a time of the day as hh:mm:ss, where the seconds and the minutes are optional. When it is before `start_time`, the match runs over midnight.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "utc_time": {
+                "description": "Read the dates and times above as UTC, and not as the local time of the router. The weekdays stay in local time. firewall4 before 2026-12-29 ignores this option. Reads false when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "weekdays": {
+                "description": "Match on these days only, and on every day when unset. A stored negated value, such as `! Sat Sun`, reads as the days that it leaves.",
+                "items": {
+                  "description": "One of (may grow): Mon, Tue, Wed, Thu, Fri, Sat, Sun.",
+                  "type": "string"
+                },
+                "type": [
+                  "array",
                   "null"
                 ]
               }
@@ -2530,6 +3177,27 @@
                 "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
                 "type": "string"
               },
+              "limit": {
+                "description": "How many packets this NAT rule matches at most, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. A leading '!' matches only the packets above the rate. The packets that it does not match go on to the next rules.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "limit_burst": {
+                "description": "How many packets above `limit` match in a burst. Unset or 0, nft applies 5. It has no effect without `limit`. A read gives the number as fw4 parses it, so `0x10` reads 16. A stored value that is no integer reads null, and it is an error where it stops fw4 or nft.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "log": {
+                "description": "Log the packets that this NAT rule matches, as a string. `1`, `on`, `true` or `yes` log with the name of the NAT rule as the prefix, and LuCI writes `1`. `0`, `off`, `false` or `no` do not log. Any other value is the prefix itself, of at most 127 bytes and without a `$`, except before a digit, because nft would refuse the whole ruleset. A stored list reads null and is an error, because fw4 then skips the section.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "match": {
                 "additionalProperties": true,
                 "properties": {
@@ -2588,6 +3256,46 @@
                   "src_zone": {
                     "type": [
                       "string",
+                      "null"
+                    ]
+                  },
+                  "start_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "start_time": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "stop_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "stop_time": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "utc_time": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "weekdays": {
+                    "items": {
+                      "description": "One of (may grow): Mon, Tue, Wed, Thu, Fri, Sat, Sun.",
+                      "type": "string"
+                    },
+                    "type": [
+                      "array",
                       "null"
                     ]
                   }
@@ -2689,6 +3397,27 @@
                 "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
                 "type": "string"
               },
+              "limit": {
+                "description": "How many packets this NAT rule matches at most, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. A leading '!' matches only the packets above the rate. The packets that it does not match go on to the next rules.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "limit_burst": {
+                "description": "How many packets above `limit` match in a burst. Unset or 0, nft applies 5. It has no effect without `limit`. A read gives the number as fw4 parses it, so `0x10` reads 16. A stored value that is no integer reads null, and it is an error where it stops fw4 or nft.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "log": {
+                "description": "Log the packets that this NAT rule matches, as a string. `1`, `on`, `true` or `yes` log with the name of the NAT rule as the prefix, and LuCI writes `1`. `0`, `off`, `false` or `no` do not log. Any other value is the prefix itself, of at most 127 bytes and without a `$`, except before a digit, because nft would refuse the whole ruleset. A stored list reads null and is an error, because fw4 then skips the section.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "match": {
                 "additionalProperties": true,
                 "properties": {
@@ -2755,6 +3484,52 @@
                     "description": "Outbound (postrouting) zone this rule applies to. Unset matches all egress traffic",
                     "type": [
                       "string",
+                      "null"
+                    ]
+                  },
+                  "start_date": {
+                    "description": "Match from this moment on, a date as YYYY-MM-DD, from 1970 to 2038, or with a time as YYYY-MM-DDThh:mm:ss. The parts at the end are optional, and a missing one counts as the first month or day, or as 0.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "start_time": {
+                    "description": "Match each day from this time on, a time of the day as hh:mm:ss, where the seconds and the minutes are optional.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "stop_date": {
+                    "description": "Match up to this moment, a date as YYYY-MM-DD, from 1970 to 2038, or with a time as YYYY-MM-DDThh:mm:ss. The parts at the end are optional, and a missing one counts as the first month or day, or as 0. It must not be before `start_date`.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "stop_time": {
+                    "description": "Match each day up to this time, a time of the day as hh:mm:ss, where the seconds and the minutes are optional. When it is before `start_time`, the match runs over midnight.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "utc_time": {
+                    "description": "Read the dates and times above as UTC, and not as the local time of the router. The weekdays stay in local time. firewall4 before 2026-12-29 ignores this option. Reads false when unset.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "weekdays": {
+                    "description": "Match on these days only, and on every day when unset. A stored negated value, such as `! Sat Sun`, reads as the days that it leaves.",
+                    "items": {
+                      "description": "One of (may grow): Mon, Tue, Wed, Thu, Fri, Sat, Sun.",
+                      "type": "string"
+                    },
+                    "type": [
+                      "array",
                       "null"
                     ]
                   }
@@ -2872,6 +3647,34 @@
                 "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
                 "type": "string"
               },
+              "limit": {
+                "description": "How many packets this redirect matches at most, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. A leading '!' matches only the packets above the rate. The packets that it does not match go on to the next rules.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "limit_burst": {
+                "description": "How many packets above `limit` match in a burst. Unset or 0, nft applies 5. It has no effect without `limit`. A read gives the number as fw4 parses it, so `0x10` reads 16. A stored value that is no integer reads null, and it is an error where it stops fw4 or nft.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "log": {
+                "description": "Log the packets that this redirect matches, as a string. `1`, `on`, `true` or `yes` log with the name of the redirect as the prefix, and LuCI writes `1`. `0`, `off`, `false` or `no` do not log. Any other value is the prefix itself, of at most 127 bytes and without a `$`, except before a digit, because nft would refuse the whole ruleset. A stored list reads null and is an error, because fw4 then skips the section.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "log_limit": {
+                "description": "The most log messages of this redirect, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. Unset, fw4 applies the `log_limit` of its zone, if there is one. It has no effect without `log`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "match": {
                 "additionalProperties": true,
                 "properties": {
@@ -2942,6 +3745,46 @@
                   "src_zone": {
                     "type": [
                       "string",
+                      "null"
+                    ]
+                  },
+                  "start_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "start_time": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "stop_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "stop_time": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "utc_time": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "weekdays": {
+                    "items": {
+                      "description": "One of (may grow): Mon, Tue, Wed, Thu, Fri, Sat, Sun.",
+                      "type": "string"
+                    },
+                    "type": [
+                      "array",
                       "null"
                     ]
                   }
@@ -3050,6 +3893,34 @@
                 "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
                 "type": "string"
               },
+              "limit": {
+                "description": "How many packets this redirect matches at most, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. A leading '!' matches only the packets above the rate. The packets that it does not match go on to the next rules.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "limit_burst": {
+                "description": "How many packets above `limit` match in a burst. Unset or 0, nft applies 5. It has no effect without `limit`. A read gives the number as fw4 parses it, so `0x10` reads 16. A stored value that is no integer reads null, and it is an error where it stops fw4 or nft.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "log": {
+                "description": "Log the packets that this redirect matches, as a string. `1`, `on`, `true` or `yes` log with the name of the redirect as the prefix, and LuCI writes `1`. `0`, `off`, `false` or `no` do not log. Any other value is the prefix itself, of at most 127 bytes and without a `$`, except before a digit, because nft would refuse the whole ruleset. A stored list reads null and is an error, because fw4 then skips the section.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "log_limit": {
+                "description": "The most log messages of this redirect, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. Unset, fw4 applies the `log_limit` of its zone, if there is one. It has no effect without `log`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "match": {
                 "additionalProperties": true,
                 "properties": {
@@ -3125,6 +3996,52 @@
                   "src_zone": {
                     "type": [
                       "string",
+                      "null"
+                    ]
+                  },
+                  "start_date": {
+                    "description": "Match from this moment on, a date as YYYY-MM-DD, from 1970 to 2038, or with a time as YYYY-MM-DDThh:mm:ss. The parts at the end are optional, and a missing one counts as the first month or day, or as 0.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "start_time": {
+                    "description": "Match each day from this time on, a time of the day as hh:mm:ss, where the seconds and the minutes are optional.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "stop_date": {
+                    "description": "Match up to this moment, a date as YYYY-MM-DD, from 1970 to 2038, or with a time as YYYY-MM-DDThh:mm:ss. The parts at the end are optional, and a missing one counts as the first month or day, or as 0. It must not be before `start_date`.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "stop_time": {
+                    "description": "Match each day up to this time, a time of the day as hh:mm:ss, where the seconds and the minutes are optional. When it is before `start_time`, the match runs over midnight.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "utc_time": {
+                    "description": "Read the dates and times above as UTC, and not as the local time of the router. The weekdays stay in local time. firewall4 before 2026-12-29 ignores this option. Reads false when unset.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "weekdays": {
+                    "description": "Match on these days only, and on every day when unset. A stored negated value, such as `! Sat Sun`, reads as the days that it leaves.",
+                    "items": {
+                      "description": "One of (may grow): Mon, Tue, Wed, Thu, Fri, Sat, Sun.",
+                      "type": "string"
+                    },
+                    "type": [
+                      "array",
                       "null"
                     ]
                   }
@@ -3207,6 +4124,34 @@
             "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
             "type": "string"
           },
+          "limit": {
+            "description": "How many packets this redirect matches at most, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. A leading '!' matches only the packets above the rate. The packets that it does not match go on to the next rules.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit_burst": {
+            "description": "How many packets above `limit` match in a burst. Unset or 0, nft applies 5. It has no effect without `limit`. A read gives the number as fw4 parses it, so `0x10` reads 16. A stored value that is no integer reads null, and it is an error where it stops fw4 or nft.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "log": {
+            "description": "Log the packets that this redirect matches, as a string. `1`, `on`, `true` or `yes` log with the name of the redirect as the prefix, and LuCI writes `1`. `0`, `off`, `false` or `no` do not log. Any other value is the prefix itself, of at most 127 bytes and without a `$`, except before a digit, because nft would refuse the whole ruleset. A stored list reads null and is an error, because fw4 then skips the section.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "log_limit": {
+            "description": "The most log messages of this redirect, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. Unset, fw4 applies the `log_limit` of its zone, if there is one. It has no effect without `log`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "match": {
             "additionalProperties": true,
             "properties": {
@@ -3282,6 +4227,52 @@
               "src_zone": {
                 "type": [
                   "string",
+                  "null"
+                ]
+              },
+              "start_date": {
+                "description": "Match from this moment on, a date as YYYY-MM-DD, from 1970 to 2038, or with a time as YYYY-MM-DDThh:mm:ss. The parts at the end are optional, and a missing one counts as the first month or day, or as 0.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "start_time": {
+                "description": "Match each day from this time on, a time of the day as hh:mm:ss, where the seconds and the minutes are optional.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "stop_date": {
+                "description": "Match up to this moment, a date as YYYY-MM-DD, from 1970 to 2038, or with a time as YYYY-MM-DDThh:mm:ss. The parts at the end are optional, and a missing one counts as the first month or day, or as 0. It must not be before `start_date`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "stop_time": {
+                "description": "Match each day up to this time, a time of the day as hh:mm:ss, where the seconds and the minutes are optional. When it is before `start_time`, the match runs over midnight.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "utc_time": {
+                "description": "Read the dates and times above as UTC, and not as the local time of the router. The weekdays stay in local time. firewall4 before 2026-12-29 ignores this option. Reads false when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "weekdays": {
+                "description": "Match on these days only, and on every day when unset. A stored negated value, such as `! Sat Sun`, reads as the days that it leaves.",
+                "items": {
+                  "description": "One of (may grow): Mon, Tue, Wed, Thu, Fri, Sat, Sun.",
+                  "type": "string"
+                },
+                "type": [
+                  "array",
                   "null"
                 ]
               }
@@ -3424,6 +4415,34 @@
                 "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
                 "type": "string"
               },
+              "limit": {
+                "description": "How many packets this rule matches at most, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. A leading '!' matches only the packets above the rate. The packets that it does not match go on to the next rules.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "limit_burst": {
+                "description": "How many packets above `limit` match in a burst. Unset or 0, nft applies 5. It has no effect without `limit`. A read gives the number as fw4 parses it, so `0x10` reads 16. A stored value that is no integer reads null, and it is an error where it stops fw4 or nft.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "log": {
+                "description": "Log the packets that this rule matches, as a string. `1`, `on`, `true` or `yes` log with the name of the rule as the prefix, and LuCI writes `1`. `0`, `off`, `false` or `no` do not log, and a rule of target REJECT or DROP then also keeps its packets out of the log of the zone. firewall4 before 2026-12-29 still logs them there. Any other value is the prefix itself, of at most 127 bytes and without a `$`, except before a digit, because nft would refuse the whole ruleset. A stored list reads null and is an error, because fw4 then skips the section.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "log_limit": {
+                "description": "The most log messages of this rule, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. Unset, fw4 applies the `log_limit` of its zone, if there is one. It has no effect without `log`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "match": {
                 "additionalProperties": true,
                 "description": "A target of NOTRACK requires `src_zone` here, a named zone other than `*`.",
@@ -3465,6 +4484,15 @@
                       "null"
                     ]
                   },
+                  "icmp_type": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
                   "mark": {
                     "type": [
                       "string",
@@ -3501,6 +4529,46 @@
                   "src_zone": {
                     "type": [
                       "string",
+                      "null"
+                    ]
+                  },
+                  "start_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "start_time": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "stop_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "stop_time": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "utc_time": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "weekdays": {
+                    "items": {
+                      "description": "One of (may grow): Mon, Tue, Wed, Thu, Fri, Sat, Sun.",
+                      "type": "string"
+                    },
+                    "type": [
+                      "array",
                       "null"
                     ]
                   }
@@ -3609,6 +4677,34 @@
                 "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
                 "type": "string"
               },
+              "limit": {
+                "description": "How many packets this rule matches at most, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. A leading '!' matches only the packets above the rate. The packets that it does not match go on to the next rules.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "limit_burst": {
+                "description": "How many packets above `limit` match in a burst. Unset or 0, nft applies 5. It has no effect without `limit`. A read gives the number as fw4 parses it, so `0x10` reads 16. A stored value that is no integer reads null, and it is an error where it stops fw4 or nft.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "log": {
+                "description": "Log the packets that this rule matches, as a string. `1`, `on`, `true` or `yes` log with the name of the rule as the prefix, and LuCI writes `1`. `0`, `off`, `false` or `no` do not log, and a rule of target REJECT or DROP then also keeps its packets out of the log of the zone. firewall4 before 2026-12-29 still logs them there. Any other value is the prefix itself, of at most 127 bytes and without a `$`, except before a digit, because nft would refuse the whole ruleset. A stored list reads null and is an error, because fw4 then skips the section.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "log_limit": {
+                "description": "The most log messages of this rule, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. Unset, fw4 applies the `log_limit` of its zone, if there is one. It has no effect without `log`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "match": {
                 "additionalProperties": true,
                 "description": "A target of NOTRACK requires `src_zone` here, a named zone other than `*`.",
@@ -3648,6 +4744,16 @@
                     "description": "One of (may grow): any, ipv4, ipv6. Reads \"any\" when unset.",
                     "type": "string"
                   },
+                  "icmp_type": {
+                    "description": "Match ICMP types by the names of firewall4, such as echo-request, or by number, as type or type/code, such as 130/0. A type name that only ICMP or only ICMPv6 has matches in that family alone. `any` matches only the type 255, so leave the field out to match every type. Needs icmp or icmpv6 in `proto`, because firewall4 ignores it on any other protocol and would match the whole protocol instead. The list must hold a type of each family that the rule matches, for the same reason. These are the `family`, or the one of the addresses or of the zone, or both, and always IPv6 for the protocol icmpv6.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
                   "mark": {
                     "description": "Match fwmark as value or value/mask, optionally negated with a leading '!'",
                     "type": [
@@ -3686,6 +4792,52 @@
                   "src_zone": {
                     "type": [
                       "string",
+                      "null"
+                    ]
+                  },
+                  "start_date": {
+                    "description": "Match from this moment on, a date as YYYY-MM-DD, from 1970 to 2038, or with a time as YYYY-MM-DDThh:mm:ss. The parts at the end are optional, and a missing one counts as the first month or day, or as 0.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "start_time": {
+                    "description": "Match each day from this time on, a time of the day as hh:mm:ss, where the seconds and the minutes are optional.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "stop_date": {
+                    "description": "Match up to this moment, a date as YYYY-MM-DD, from 1970 to 2038, or with a time as YYYY-MM-DDThh:mm:ss. The parts at the end are optional, and a missing one counts as the first month or day, or as 0. It must not be before `start_date`.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "stop_time": {
+                    "description": "Match each day up to this time, a time of the day as hh:mm:ss, where the seconds and the minutes are optional. When it is before `start_time`, the match runs over midnight.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "utc_time": {
+                    "description": "Read the dates and times above as UTC, and not as the local time of the router. The weekdays stay in local time. firewall4 before 2026-12-29 ignores this option. Reads false when unset.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "weekdays": {
+                    "description": "Match on these days only, and on every day when unset. A stored negated value, such as `! Sat Sun`, reads as the days that it leaves.",
+                    "items": {
+                      "description": "One of (may grow): Mon, Tue, Wed, Thu, Fri, Sat, Sun.",
+                      "type": "string"
+                    },
+                    "type": [
+                      "array",
                       "null"
                     ]
                   }
@@ -3765,6 +4917,34 @@
             "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
             "type": "string"
           },
+          "limit": {
+            "description": "How many packets this rule matches at most, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. A leading '!' matches only the packets above the rate. The packets that it does not match go on to the next rules.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit_burst": {
+            "description": "How many packets above `limit` match in a burst. Unset or 0, nft applies 5. It has no effect without `limit`. A read gives the number as fw4 parses it, so `0x10` reads 16. A stored value that is no integer reads null, and it is an error where it stops fw4 or nft.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "log": {
+            "description": "Log the packets that this rule matches, as a string. `1`, `on`, `true` or `yes` log with the name of the rule as the prefix, and LuCI writes `1`. `0`, `off`, `false` or `no` do not log, and a rule of target REJECT or DROP then also keeps its packets out of the log of the zone. firewall4 before 2026-12-29 still logs them there. Any other value is the prefix itself, of at most 127 bytes and without a `$`, except before a digit, because nft would refuse the whole ruleset. A stored list reads null and is an error, because fw4 then skips the section.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "log_limit": {
+            "description": "The most log messages of this rule, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. Unset, fw4 applies the `log_limit` of its zone, if there is one. It has no effect without `log`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "match": {
             "additionalProperties": true,
             "description": "A target of NOTRACK requires `src_zone` here, a named zone other than `*`.",
@@ -3804,6 +4984,16 @@
                 "description": "One of (may grow): any, ipv4, ipv6. Reads \"any\" when unset.",
                 "type": "string"
               },
+              "icmp_type": {
+                "description": "Match ICMP types by the names of firewall4, such as echo-request, or by number, as type or type/code, such as 130/0. A type name that only ICMP or only ICMPv6 has matches in that family alone. `any` matches only the type 255, so leave the field out to match every type. Needs icmp or icmpv6 in `proto`, because firewall4 ignores it on any other protocol and would match the whole protocol instead. The list must hold a type of each family that the rule matches, for the same reason. These are the `family`, or the one of the addresses or of the zone, or both, and always IPv6 for the protocol icmpv6.",
+                "items": {
+                  "type": "string"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
               "mark": {
                 "description": "Match fwmark as value or value/mask, optionally negated with a leading '!'",
                 "type": [
@@ -3842,6 +5032,52 @@
               "src_zone": {
                 "type": [
                   "string",
+                  "null"
+                ]
+              },
+              "start_date": {
+                "description": "Match from this moment on, a date as YYYY-MM-DD, from 1970 to 2038, or with a time as YYYY-MM-DDThh:mm:ss. The parts at the end are optional, and a missing one counts as the first month or day, or as 0.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "start_time": {
+                "description": "Match each day from this time on, a time of the day as hh:mm:ss, where the seconds and the minutes are optional.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "stop_date": {
+                "description": "Match up to this moment, a date as YYYY-MM-DD, from 1970 to 2038, or with a time as YYYY-MM-DDThh:mm:ss. The parts at the end are optional, and a missing one counts as the first month or day, or as 0. It must not be before `start_date`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "stop_time": {
+                "description": "Match each day up to this time, a time of the day as hh:mm:ss, where the seconds and the minutes are optional. When it is before `start_time`, the match runs over midnight.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "utc_time": {
+                "description": "Read the dates and times above as UTC, and not as the local time of the router. The weekdays stay in local time. firewall4 before 2026-12-29 ignores this option. Reads false when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "weekdays": {
+                "description": "Match on these days only, and on every day when unset. A stored negated value, such as `! Sat Sun`, reads as the days that it leaves.",
+                "items": {
+                  "description": "One of (may grow): Mon, Tue, Wed, Thu, Fri, Sat, Sun.",
+                  "type": "string"
+                },
+                "type": [
+                  "array",
                   "null"
                 ]
               }
@@ -3995,10 +5231,58 @@
                   "null"
                 ]
               },
+              "log": {
+                "description": "What to log, as a sum of bits: 1 for the packets that the zone rejects or drops, which LuCI calls the filter table, except those of a rule with `log` 0, and 2 for the packets that `mtu_fix` changes, which LuCI calls the mangle table. 0 logs nothing. A stored list or a value that is no number reads null and is an error of the section, because fw4 then skips the zone. A write of the field replaces such a value, and a null removes it. Reads 0 when unset.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "log_limit": {
+                "description": "The most log messages of the zone, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. It also limits the log of a rule or redirect of the zone that has no `log_limit`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "masq": {
                 "description": "Enable IPv4 masquerading on this zone. A stored list, or a value other than 1, on, true, yes, 0, off, false or no, reads null and is an error of the section, because fw4 then skips the section. A write of the field replaces such a value, and a null removes it. Reads false when unset.",
                 "type": [
                   "boolean",
+                  "null"
+                ]
+              },
+              "masq6": {
+                "description": "Enable IPv6 masquerading on this zone. A stored list, or a value other than 1, on, true, yes, 0, off, false or no, reads null and is an error of the section, because fw4 then skips the section. A write of the field replaces such a value, and a null removes it. Reads false when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "masq_allow_invalid": {
+                "description": "Leave out the rule that drops forwarded traffic of the conntrack state invalid, which fw4 adds to a zone that masquerades. Asymmetric routes can need it. A stored list, or a value other than 1, on, true, yes, 0, off, false or no, reads null and is an error of the section, because fw4 then skips the section. A write of the field replaces such a value, and a null removes it. Reads false when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "masq_dest": {
+                "description": "Masquerade only traffic to these destinations, in the forms and with the rules of `masq_src`.",
+                "items": {
+                  "type": "string"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "masq_src": {
+                "description": "Masquerade only traffic from these sources: addresses, prefixes, address ranges or names of network interfaces, each negated with a leading '!'. An entry limits only the masquerading of its own address family, so with IPv6 prefixes alone `masq` still masquerades all IPv4 traffic. A network without an address of a family, such as one that is down, matches nothing, so fw4 masquerades nothing of that family when no other entry has one. firewall4 before 2026-12-29 masquerades all of it. fw4 skips the whole zone for an entry that it cannot resolve, so a write refuses one, and also the name of an interface that is disabled, or that neither the network config nor netifd has.",
+                "items": {
+                  "type": "string"
+                },
+                "type": [
+                  "array",
                   "null"
                 ]
               },
@@ -4107,10 +5391,58 @@
                   "null"
                 ]
               },
+              "log": {
+                "description": "What to log, as a sum of bits: 1 for the packets that the zone rejects or drops, which LuCI calls the filter table, except those of a rule with `log` 0, and 2 for the packets that `mtu_fix` changes, which LuCI calls the mangle table. 0 logs nothing. A stored list or a value that is no number reads null and is an error of the section, because fw4 then skips the zone. A write of the field replaces such a value, and a null removes it. Reads 0 when unset.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "log_limit": {
+                "description": "The most log messages of the zone, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. It also limits the log of a rule or redirect of the zone that has no `log_limit`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "masq": {
                 "description": "Enable IPv4 masquerading on this zone. A stored list, or a value other than 1, on, true, yes, 0, off, false or no, reads null and is an error of the section, because fw4 then skips the section. A write of the field replaces such a value, and a null removes it. Reads false when unset.",
                 "type": [
                   "boolean",
+                  "null"
+                ]
+              },
+              "masq6": {
+                "description": "Enable IPv6 masquerading on this zone. A stored list, or a value other than 1, on, true, yes, 0, off, false or no, reads null and is an error of the section, because fw4 then skips the section. A write of the field replaces such a value, and a null removes it. Reads false when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "masq_allow_invalid": {
+                "description": "Leave out the rule that drops forwarded traffic of the conntrack state invalid, which fw4 adds to a zone that masquerades. Asymmetric routes can need it. A stored list, or a value other than 1, on, true, yes, 0, off, false or no, reads null and is an error of the section, because fw4 then skips the section. A write of the field replaces such a value, and a null removes it. Reads false when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "masq_dest": {
+                "description": "Masquerade only traffic to these destinations, in the forms and with the rules of `masq_src`.",
+                "items": {
+                  "type": "string"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "masq_src": {
+                "description": "Masquerade only traffic from these sources: addresses, prefixes, address ranges or names of network interfaces, each negated with a leading '!'. An entry limits only the masquerading of its own address family, so with IPv6 prefixes alone `masq` still masquerades all IPv4 traffic. A network without an address of a family, such as one that is down, matches nothing, so fw4 masquerades nothing of that family when no other entry has one. firewall4 before 2026-12-29 masquerades all of it. fw4 skips the whole zone for an entry that it cannot resolve, so a write refuses one, and also the name of an interface that is disabled, or that neither the network config nor netifd has.",
+                "items": {
+                  "type": "string"
+                },
+                "type": [
+                  "array",
                   "null"
                 ]
               },
@@ -4193,10 +5525,58 @@
               "null"
             ]
           },
+          "log": {
+            "description": "What to log, as a sum of bits: 1 for the packets that the zone rejects or drops, which LuCI calls the filter table, except those of a rule with `log` 0, and 2 for the packets that `mtu_fix` changes, which LuCI calls the mangle table. 0 logs nothing. A stored list or a value that is no number reads null and is an error of the section, because fw4 then skips the zone. A write of the field replaces such a value, and a null removes it. Reads 0 when unset.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "log_limit": {
+            "description": "The most log messages of the zone, a rate with an optional unit of second, minute, hour or day, such as `10/minute`. A rate without a unit is per second. A stored list reads null and is an error, because fw4 then skips the section. It also limits the log of a rule or redirect of the zone that has no `log_limit`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "masq": {
             "description": "Enable IPv4 masquerading on this zone. A stored list, or a value other than 1, on, true, yes, 0, off, false or no, reads null and is an error of the section, because fw4 then skips the section. A write of the field replaces such a value, and a null removes it. Reads false when unset.",
             "type": [
               "boolean",
+              "null"
+            ]
+          },
+          "masq6": {
+            "description": "Enable IPv6 masquerading on this zone. A stored list, or a value other than 1, on, true, yes, 0, off, false or no, reads null and is an error of the section, because fw4 then skips the section. A write of the field replaces such a value, and a null removes it. Reads false when unset.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "masq_allow_invalid": {
+            "description": "Leave out the rule that drops forwarded traffic of the conntrack state invalid, which fw4 adds to a zone that masquerades. Asymmetric routes can need it. A stored list, or a value other than 1, on, true, yes, 0, off, false or no, reads null and is an error of the section, because fw4 then skips the section. A write of the field replaces such a value, and a null removes it. Reads false when unset.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "masq_dest": {
+            "description": "Masquerade only traffic to these destinations, in the forms and with the rules of `masq_src`.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "masq_src": {
+            "description": "Masquerade only traffic from these sources: addresses, prefixes, address ranges or names of network interfaces, each negated with a leading '!'. An entry limits only the masquerading of its own address family, so with IPv6 prefixes alone `masq` still masquerades all IPv4 traffic. A network without an address of a family, such as one that is down, matches nothing, so fw4 masquerades nothing of that family when no other entry has one. firewall4 before 2026-12-29 masquerades all of it. fw4 skips the whole zone for an entry that it cannot resolve, so a write refuses one, and also the name of an interface that is disabled, or that neither the network config nor netifd has.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
               "null"
             ]
           },
@@ -12389,7 +13769,7 @@
     },
     {
       "tool": "uapi_diagnostics_read",
-      "summary": "Scope: uapi:diagnostics:ro (or *:ro). With `?validate=1` the response also carries the validation sweep, which walks every section the token may read and reports each one that holds an error, also where the daemon does not read the value yet. Each write of such a section answers 422 until it fixes each error. The sweep is opt-in because it reads the whole configuration and this endpoint is normally polled.\n\nHTTP GET /uapi/diagnostics",
+      "summary": "Scope: uapi:diagnostics:ro (or *:ro). With `?validate=1` the response also carries the validation sweep, which walks every section the token may read and reports each one that holds an error, also where the daemon does not read the value yet. Each write of such a section answers 422 until it fixes each error, except for an error that a write does not judge, which only the sweep lists: a `network/wireguard_peers` peer that keeps its interface down, a `dhcp/odhcpd` field that a later `config odhcpd` section sets, a stored `bss_transition`, `wnm_sleep_mode`, `wnm_sleep_mode_no_keys`, `proxy_arp`, `ocv`, `ieee80211w`, `time_advertisement` or `time_zone` of `wireless/interfaces` that stops the daemon or the radio, as long as the write does not change the option, enable the SSID or put it on another enabled radio, and a stored `ieee80211w_max_timeout` or `ieee80211w_retry_timeout` of an SSID that stays disabled. A write answers 2xx for those. The sweep is opt-in because it reads the whole configuration and this endpoint is normally polled.\n\nHTTP GET /uapi/diagnostics",
       "method": "GET",
       "path": "/uapi/diagnostics",
       "queryParams": [
@@ -14504,6 +15884,13 @@
             "additionalProperties": true,
             "description": "Merge-patch body (RFC 7396): any subset of WirelessInterfacesRequest, which describes the fields.",
             "properties": {
+              "bss_transition": {
+                "description": "802.11v BSS transition management, with which an access point asks a station to roam. It needs the full hostapd. A write that turns it on in mode ap answers `conflict` when the hostapd of the router is built without it, which `hostapd -veap` tells, as in LuCI. Reads false when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
               "device": {
                 "description": "Radios (wireless/devices ids) of this SSID. netifd sets the SSID up on each radio that the option names, as a list or as words split at any whitespace, and a read gives these radios as an array. A write takes a string of words or a list, and stores one radio as a string, as LuCI and `wifi config` write it",
                 "items": {
@@ -14516,7 +15903,7 @@
                 ]
               },
               "disabled": {
-                "description": "Disable this iface at boot. wifi-scripts sets an SSID up only while it has a `mode`, the SSID and a radio that `device` names are enabled, and that radio has a `type`, and the daemons read its values only then. A write sets the SSID up when it enables the SSID on an enabled radio, or moves an enabled SSID from a radio that is off or missing to an enabled one. A move between two enabled radios is not checked. wireless/devices refuses a write that turns a radio on while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the other fields describe. Reads false when unset.",
+                "description": "Disable this iface at boot. wifi-scripts sets an SSID up only while it has a `mode`, the SSID and a radio that `device` names are enabled, and that radio has a `type`, and the daemons read its values only then. A write sets the SSID up when it enables the SSID on an enabled radio, or moves an enabled SSID from a radio that is off or missing to an enabled one. A move between two enabled radios is checked only for the stored options that block no other write, such as `time_advertisement`. wireless/devices refuses a write that turns a radio on while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the other fields describe. Reads false when unset.",
                 "type": [
                   "boolean",
                   "null"
@@ -14554,10 +15941,38 @@
                 "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
                 "type": "string"
               },
+              "ieee80211k": {
+                "description": "802.11k radio resource measurement of an access point. It turns on the two reports below, unless one is set to false. Reads false when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
               "ieee80211r": {
                 "description": "802.11r fast BSS transition between the access points of one mobility domain. Reads false when unset.",
                 "type": [
                   "boolean",
+                  "null"
+                ]
+              },
+              "ieee80211w": {
+                "description": "802.11w management frame protection: 0 off, 1 optional, 2 required. It needs WPA2 or later. Unset, wifi-scripts takes 2 with sae, owe, wpa3 and wpa3-192, 1 with sae-mixed and wpa3-mixed, and 1 on an access point with an EHT `htmode`, except with sae-compat. It takes 0 otherwise. The ucode wifi-scripts take 2 where that is the default, and for each access point on 6 GHz, whatever is stored. A read gives the stored number, and wifi-scripts stops the setup of the radio for one outside 0 to 2. One of (may grow): 0, 1, 2, null.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ieee80211w_max_timeout": {
+                "description": "802.11w association SA query maximum timeout of an access point, in time units of 1.024 ms, from 1 to 4294967295. It applies only with management frame protection. wifi-scripts stops the setup of the radio, with all its SSIDs, for a value outside the range on an enabled SSID, also without the protection. A write then refuses it, but passes on a disabled SSID. Reads 1000 when unset.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ieee80211w_retry_timeout": {
+                "description": "802.11w association SA query retry timeout of an access point, in time units of 1.024 ms, from 1 to 4294967295. It applies only with management frame protection. wifi-scripts stops the setup of the radio, with all its SSIDs, for a value outside the range on an enabled SSID, also without the protection. A write then refuses it, but passes on a disabled SSID. Reads 201 when unset.",
+                "type": [
+                  "integer",
                   "null"
                 ]
               },
@@ -14604,8 +16019,22 @@
                   "null"
                 ]
               },
+              "ocv": {
+                "description": "Operating channel validation: 0 off, 1 on, 2 on with the workaround for stations that claim OCV and send no channel information. It needs management frame protection, which the ucode wifi-scripts turn on as optional on an access point when it is off. A write refuses 2 outside mode ap, as LuCI does, refuses 1 and 2 with `conflict` when the daemon of the mode is built without OCV, and refuses them in mode sta and adhoc while `ieee80211w` is 0, unless the encryption turns the protection on. One of (may grow): 0, 1, 2, null. Reads 0 when unset.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
               "pmk_r1_push": {
                 "description": "Push the PMK-R1 to the other key holders instead of waiting for them to pull it. Reads false when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "proxy_arp": {
+                "description": "802.11v proxy ARP: the access point answers ARP requests for its stations, which can then stay asleep. The ucode wifi-scripts also turn station isolation on with it, whatever `isolate` holds. It needs the full hostapd. A write that turns it on in mode ap answers `conflict` when the hostapd of the router is built without it, which `hostapd -veap` tells, as in LuCI. Reads false when unset.",
                 "type": [
                   "boolean",
                   "null"
@@ -14646,10 +16075,52 @@
                   "null"
                 ]
               },
+              "rrm_beacon_report": {
+                "description": "802.11k beacon report. Unset, it follows `ieee80211k`. True turns it on also with `ieee80211k` off.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "rrm_neighbor_report": {
+                "description": "802.11k neighbor report. Unset, it follows `ieee80211k`. True turns it on also with `ieee80211k` off.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
               "ssid": {
                 "description": "SSID broadcast (or joined in sta mode). A write refuses more than 32 bytes, which hostapd and wpa_supplicant refuse in mode ap, sta and adhoc. uapi counts bytes, so a non-ASCII character counts for more than one. In mode monitor, adhoc or mesh, it must not hold a single quote. wifi-scripts gives the daemon a list that uci holds as the JSON text of the list, such as `[ \"home\", \"net\" ]`, and a read gives that text",
                 "type": [
                   "string",
+                  "null"
+                ]
+              },
+              "time_advertisement": {
+                "description": "802.11v time advertisement in management frames: 0 off, 2 the UTC time. A read gives the number that wifi-scripts reads from the stored text. wifi-scripts stops the setup of the radio for a value other than 0 and 2. One of (may grow): 0, 2, null. Reads 0 when unset.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "time_zone": {
+                "description": "Local time zone that the access point advertises, as a POSIX TZ string such as `CET-1CEST,M3.5.0,M10.5.0/3`. LuCI shows it with `time_advertisement` 2. A write takes 4 to 255 bytes, the lengths that hostapd takes, so `UTC` is refused and `UTC0` is not.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "wnm_sleep_mode": {
+                "description": "802.11v WNM sleep mode, a longer sleep for stations. It needs the full hostapd. A write that turns it on in mode ap answers `conflict` when the hostapd of the router is built without it, which `hostapd -veap` tells, as in LuCI. Reads false when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "wnm_sleep_mode_no_keys": {
+                "description": "Send no group key in the answer that ends a WNM sleep, a workaround for stations that take a key reinstallation there. It matters only with `wnm_sleep_mode`. It needs the full hostapd. A write that turns it on in mode ap answers `conflict` when the hostapd of the router is built without it, which `hostapd -veap` tells, as in LuCI. Reads false when unset.",
+                "type": [
+                  "boolean",
                   "null"
                 ]
               }
@@ -14706,6 +16177,10 @@
             "additionalProperties": true,
             "description": "Request body for the uapi resource backed by uci wireless.wifi-iface.",
             "properties": {
+              "bss_transition": {
+                "description": "802.11v BSS transition management, with which an access point asks a station to roam. It needs the full hostapd. A write that turns it on in mode ap answers `conflict` when the hostapd of the router is built without it, which `hostapd -veap` tells, as in LuCI. Reads false when unset.",
+                "type": "boolean"
+              },
               "device": {
                 "description": "Radios (wireless/devices ids) of this SSID. netifd sets the SSID up on each radio that the option names, as a list or as words split at any whitespace, and a read gives these radios as an array. A write takes a string of words or a list, and stores one radio as a string, as LuCI and `wifi config` write it",
                 "items": {
@@ -14718,7 +16193,7 @@
                 ]
               },
               "disabled": {
-                "description": "Disable this iface at boot. wifi-scripts sets an SSID up only while it has a `mode`, the SSID and a radio that `device` names are enabled, and that radio has a `type`, and the daemons read its values only then. A write sets the SSID up when it enables the SSID on an enabled radio, or moves an enabled SSID from a radio that is off or missing to an enabled one. A move between two enabled radios is not checked. wireless/devices refuses a write that turns a radio on while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the other fields describe. Reads false when unset.",
+                "description": "Disable this iface at boot. wifi-scripts sets an SSID up only while it has a `mode`, the SSID and a radio that `device` names are enabled, and that radio has a `type`, and the daemons read its values only then. A write sets the SSID up when it enables the SSID on an enabled radio, or moves an enabled SSID from a radio that is off or missing to an enabled one. A move between two enabled radios is checked only for the stored options that block no other write, such as `time_advertisement`. wireless/devices refuses a write that turns a radio on while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the other fields describe. Reads false when unset.",
                 "type": "boolean"
               },
               "encryption": {
@@ -14744,9 +16219,28 @@
                 "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
                 "type": "string"
               },
+              "ieee80211k": {
+                "description": "802.11k radio resource measurement of an access point. It turns on the two reports below, unless one is set to false. Reads false when unset.",
+                "type": "boolean"
+              },
               "ieee80211r": {
                 "description": "802.11r fast BSS transition between the access points of one mobility domain. Reads false when unset.",
                 "type": "boolean"
+              },
+              "ieee80211w": {
+                "description": "802.11w management frame protection: 0 off, 1 optional, 2 required. It needs WPA2 or later. Unset, wifi-scripts takes 2 with sae, owe, wpa3 and wpa3-192, 1 with sae-mixed and wpa3-mixed, and 1 on an access point with an EHT `htmode`, except with sae-compat. It takes 0 otherwise. The ucode wifi-scripts take 2 where that is the default, and for each access point on 6 GHz, whatever is stored. A read gives the stored number, and wifi-scripts stops the setup of the radio for one outside 0 to 2. One of (may grow): 0, 1, 2, null.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ieee80211w_max_timeout": {
+                "description": "802.11w association SA query maximum timeout of an access point, in time units of 1.024 ms, from 1 to 4294967295. It applies only with management frame protection. wifi-scripts stops the setup of the radio, with all its SSIDs, for a value outside the range on an enabled SSID, also without the protection. A write then refuses it, but passes on a disabled SSID. Reads 1000 when unset.",
+                "type": "integer"
+              },
+              "ieee80211w_retry_timeout": {
+                "description": "802.11w association SA query retry timeout of an access point, in time units of 1.024 ms, from 1 to 4294967295. It applies only with management frame protection. wifi-scripts stops the setup of the radio, with all its SSIDs, for a value outside the range on an enabled SSID, also without the protection. A write then refuses it, but passes on a disabled SSID. Reads 201 when unset.",
+                "type": "integer"
               },
               "isolate": {
                 "description": "Block station-to-station traffic on this AP. Reads false when unset.",
@@ -14788,8 +16282,16 @@
                   "null"
                 ]
               },
+              "ocv": {
+                "description": "Operating channel validation: 0 off, 1 on, 2 on with the workaround for stations that claim OCV and send no channel information. It needs management frame protection, which the ucode wifi-scripts turn on as optional on an access point when it is off. A write refuses 2 outside mode ap, as LuCI does, refuses 1 and 2 with `conflict` when the daemon of the mode is built without OCV, and refuses them in mode sta and adhoc while `ieee80211w` is 0, unless the encryption turns the protection on. One of (may grow): 0, 1, 2. Reads 0 when unset.",
+                "type": "integer"
+              },
               "pmk_r1_push": {
                 "description": "Push the PMK-R1 to the other key holders instead of waiting for them to pull it. Reads false when unset.",
+                "type": "boolean"
+              },
+              "proxy_arp": {
+                "description": "802.11v proxy ARP: the access point answers ARP requests for its stations, which can then stay asleep. The ucode wifi-scripts also turn station isolation on with it, whatever `isolate` holds. It needs the full hostapd. A write that turns it on in mode ap answers `conflict` when the hostapd of the router is built without it, which `hostapd -veap` tells, as in LuCI. Reads false when unset.",
                 "type": "boolean"
               },
               "r0_key_lifetime": {
@@ -14827,12 +16329,45 @@
                   "null"
                 ]
               },
+              "rrm_beacon_report": {
+                "description": "802.11k beacon report. Unset, it follows `ieee80211k`. True turns it on also with `ieee80211k` off.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "rrm_neighbor_report": {
+                "description": "802.11k neighbor report. Unset, it follows `ieee80211k`. True turns it on also with `ieee80211k` off.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
               "ssid": {
                 "description": "SSID broadcast (or joined in sta mode). A write refuses more than 32 bytes, which hostapd and wpa_supplicant refuse in mode ap, sta and adhoc. uapi counts bytes, so a non-ASCII character counts for more than one. In mode monitor, adhoc or mesh, it must not hold a single quote. wifi-scripts gives the daemon a list that uci holds as the JSON text of the list, such as `[ \"home\", \"net\" ]`, and a read gives that text",
                 "type": [
                   "string",
                   "null"
                 ]
+              },
+              "time_advertisement": {
+                "description": "802.11v time advertisement in management frames: 0 off, 2 the UTC time. A read gives the number that wifi-scripts reads from the stored text. wifi-scripts stops the setup of the radio for a value other than 0 and 2. One of (may grow): 0, 2. Reads 0 when unset.",
+                "type": "integer"
+              },
+              "time_zone": {
+                "description": "Local time zone that the access point advertises, as a POSIX TZ string such as `CET-1CEST,M3.5.0,M10.5.0/3`. LuCI shows it with `time_advertisement` 2. A write takes 4 to 255 bytes, the lengths that hostapd takes, so `UTC` is refused and `UTC0` is not.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "wnm_sleep_mode": {
+                "description": "802.11v WNM sleep mode, a longer sleep for stations. It needs the full hostapd. A write that turns it on in mode ap answers `conflict` when the hostapd of the router is built without it, which `hostapd -veap` tells, as in LuCI. Reads false when unset.",
+                "type": "boolean"
+              },
+              "wnm_sleep_mode_no_keys": {
+                "description": "Send no group key in the answer that ends a WNM sleep, a workaround for stations that take a key reinstallation there. It matters only with `wnm_sleep_mode`. It needs the full hostapd. A write that turns it on in mode ap answers `conflict` when the hostapd of the router is built without it, which `hostapd -veap` tells, as in LuCI. Reads false when unset.",
+                "type": "boolean"
               }
             },
             "required": [
@@ -14861,6 +16396,10 @@
       "input": {
         "additionalProperties": true,
         "properties": {
+          "bss_transition": {
+            "description": "802.11v BSS transition management, with which an access point asks a station to roam. It needs the full hostapd. A write that turns it on in mode ap answers `conflict` when the hostapd of the router is built without it, which `hostapd -veap` tells, as in LuCI. Reads false when unset.",
+            "type": "boolean"
+          },
           "device": {
             "description": "Radios (wireless/devices ids) of this SSID. netifd sets the SSID up on each radio that the option names, as a list or as words split at any whitespace, and a read gives these radios as an array. A write takes a string of words or a list, and stores one radio as a string, as LuCI and `wifi config` write it",
             "items": {
@@ -14873,7 +16412,7 @@
             ]
           },
           "disabled": {
-            "description": "Disable this iface at boot. wifi-scripts sets an SSID up only while it has a `mode`, the SSID and a radio that `device` names are enabled, and that radio has a `type`, and the daemons read its values only then. A write sets the SSID up when it enables the SSID on an enabled radio, or moves an enabled SSID from a radio that is off or missing to an enabled one. A move between two enabled radios is not checked. wireless/devices refuses a write that turns a radio on while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the other fields describe. Reads false when unset.",
+            "description": "Disable this iface at boot. wifi-scripts sets an SSID up only while it has a `mode`, the SSID and a radio that `device` names are enabled, and that radio has a `type`, and the daemons read its values only then. A write sets the SSID up when it enables the SSID on an enabled radio, or moves an enabled SSID from a radio that is off or missing to an enabled one. A move between two enabled radios is checked only for the stored options that block no other write, such as `time_advertisement`. wireless/devices refuses a write that turns a radio on while an enabled SSID of the radio with a `mode` holds a value that wifi-scripts or a daemon refuses, as the other fields describe. Reads false when unset.",
             "type": "boolean"
           },
           "encryption": {
@@ -14899,9 +16438,28 @@
             "description": "Optional at create: caller-supplied uci section name; becomes the response `id`. When omitted, the server emits a ULID. Read-only after create (rename via DELETE + POST). Charset and length follow uci section-name rules: 1 to 32 characters, start with a letter, alphanumerics and underscore only. Per-resource modules may tighten further (e.g. proto=wireguard interfaces are IFNAMSIZ-tight at 15 chars).",
             "type": "string"
           },
+          "ieee80211k": {
+            "description": "802.11k radio resource measurement of an access point. It turns on the two reports below, unless one is set to false. Reads false when unset.",
+            "type": "boolean"
+          },
           "ieee80211r": {
             "description": "802.11r fast BSS transition between the access points of one mobility domain. Reads false when unset.",
             "type": "boolean"
+          },
+          "ieee80211w": {
+            "description": "802.11w management frame protection: 0 off, 1 optional, 2 required. It needs WPA2 or later. Unset, wifi-scripts takes 2 with sae, owe, wpa3 and wpa3-192, 1 with sae-mixed and wpa3-mixed, and 1 on an access point with an EHT `htmode`, except with sae-compat. It takes 0 otherwise. The ucode wifi-scripts take 2 where that is the default, and for each access point on 6 GHz, whatever is stored. A read gives the stored number, and wifi-scripts stops the setup of the radio for one outside 0 to 2. One of (may grow): 0, 1, 2, null.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ieee80211w_max_timeout": {
+            "description": "802.11w association SA query maximum timeout of an access point, in time units of 1.024 ms, from 1 to 4294967295. It applies only with management frame protection. wifi-scripts stops the setup of the radio, with all its SSIDs, for a value outside the range on an enabled SSID, also without the protection. A write then refuses it, but passes on a disabled SSID. Reads 1000 when unset.",
+            "type": "integer"
+          },
+          "ieee80211w_retry_timeout": {
+            "description": "802.11w association SA query retry timeout of an access point, in time units of 1.024 ms, from 1 to 4294967295. It applies only with management frame protection. wifi-scripts stops the setup of the radio, with all its SSIDs, for a value outside the range on an enabled SSID, also without the protection. A write then refuses it, but passes on a disabled SSID. Reads 201 when unset.",
+            "type": "integer"
           },
           "isolate": {
             "description": "Block station-to-station traffic on this AP. Reads false when unset.",
@@ -14943,8 +16501,16 @@
               "null"
             ]
           },
+          "ocv": {
+            "description": "Operating channel validation: 0 off, 1 on, 2 on with the workaround for stations that claim OCV and send no channel information. It needs management frame protection, which the ucode wifi-scripts turn on as optional on an access point when it is off. A write refuses 2 outside mode ap, as LuCI does, refuses 1 and 2 with `conflict` when the daemon of the mode is built without OCV, and refuses them in mode sta and adhoc while `ieee80211w` is 0, unless the encryption turns the protection on. One of (may grow): 0, 1, 2. Reads 0 when unset.",
+            "type": "integer"
+          },
           "pmk_r1_push": {
             "description": "Push the PMK-R1 to the other key holders instead of waiting for them to pull it. Reads false when unset.",
+            "type": "boolean"
+          },
+          "proxy_arp": {
+            "description": "802.11v proxy ARP: the access point answers ARP requests for its stations, which can then stay asleep. The ucode wifi-scripts also turn station isolation on with it, whatever `isolate` holds. It needs the full hostapd. A write that turns it on in mode ap answers `conflict` when the hostapd of the router is built without it, which `hostapd -veap` tells, as in LuCI. Reads false when unset.",
             "type": "boolean"
           },
           "r0_key_lifetime": {
@@ -14982,12 +16548,45 @@
               "null"
             ]
           },
+          "rrm_beacon_report": {
+            "description": "802.11k beacon report. Unset, it follows `ieee80211k`. True turns it on also with `ieee80211k` off.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "rrm_neighbor_report": {
+            "description": "802.11k neighbor report. Unset, it follows `ieee80211k`. True turns it on also with `ieee80211k` off.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "ssid": {
             "description": "SSID broadcast (or joined in sta mode). A write refuses more than 32 bytes, which hostapd and wpa_supplicant refuse in mode ap, sta and adhoc. uapi counts bytes, so a non-ASCII character counts for more than one. In mode monitor, adhoc or mesh, it must not hold a single quote. wifi-scripts gives the daemon a list that uci holds as the JSON text of the list, such as `[ \"home\", \"net\" ]`, and a read gives that text",
             "type": [
               "string",
               "null"
             ]
+          },
+          "time_advertisement": {
+            "description": "802.11v time advertisement in management frames: 0 off, 2 the UTC time. A read gives the number that wifi-scripts reads from the stored text. wifi-scripts stops the setup of the radio for a value other than 0 and 2. One of (may grow): 0, 2. Reads 0 when unset.",
+            "type": "integer"
+          },
+          "time_zone": {
+            "description": "Local time zone that the access point advertises, as a POSIX TZ string such as `CET-1CEST,M3.5.0,M10.5.0/3`. LuCI shows it with `time_advertisement` 2. A write takes 4 to 255 bytes, the lengths that hostapd takes, so `UTC` is refused and `UTC0` is not.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "wnm_sleep_mode": {
+            "description": "802.11v WNM sleep mode, a longer sleep for stations. It needs the full hostapd. A write that turns it on in mode ap answers `conflict` when the hostapd of the router is built without it, which `hostapd -veap` tells, as in LuCI. Reads false when unset.",
+            "type": "boolean"
+          },
+          "wnm_sleep_mode_no_keys": {
+            "description": "Send no group key in the answer that ends a WNM sleep, a workaround for stations that take a key reinstallation there. It matters only with `wnm_sleep_mode`. It needs the full hostapd. A write that turns it on in mode ap answers `conflict` when the hostapd of the router is built without it, which `hostapd -veap` tells, as in LuCI. Reads false when unset.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -15017,5 +16616,5 @@
       }
     }
   ],
-  "uapi_version": "4.1.1"
+  "uapi_version": "4.2.0"
 }

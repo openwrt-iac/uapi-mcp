@@ -6,6 +6,28 @@ follows Keep a Changelog.
 
 ## [Unreleased]
 
+### Added
+- **The catalog comes from the uapi 4.2.0 spec.** It keeps 272 tools, and 20 tools take
+  new fields, with the descriptions of uapi:
+  - `firewall_rule*`, `firewall_redirect*` and `firewall_nat*`: `limit`, `limit_burst`,
+    `log`, and a schedule in `match` (`start_date`, `stop_date`, `start_time`,
+    `stop_time`, `weekdays`, `utc_time`). The rules also take `match.icmp_type`, and the
+    rules and redirects take `log_limit`.
+  - `firewall_zone*`: `masq6`, `masq_src`, `masq_dest`, `masq_allow_invalid`, `log` and
+    `log_limit`.
+  - `dhcp_server*`: 20 settings of router advertisements and DHCPv6 in odhcpd, such as
+    `ra_preference`, `ra_mtu`, `dhcpv6_pd` and `ntp`.
+  - `dhcp_dnsmasq_merge`: 21 DNS settings of LuCI's form, such as `localservice`,
+    `rebind_domain`, `interface` and `logqueries`.
+  - `dhcp_odhcpd_merge`: `leasedir`.
+  - `wireless_interface*`: the 802.11k, 802.11v and 802.11w options, such as `ieee80211k`,
+    `bss_transition` and `ieee80211w`.
+
+  The descriptions of `dhcp_odhcpd_read`, `dhcp_odhcpd_merge` and `uapi_diagnostics_read`
+  also change: uapi reads and writes the first `config odhcpd` section, and the
+  diagnostics list each field that a later section sets. A router on uapi 4.1 answers
+  `422` with `unknown_field` to a write that sends a new field. (#20)
+
 ### Fixed
 - **A folded enum or default is a sentence of its own.** When the uapi text of a field ends
   without a period, the generator now adds one before `Reads <value> when unset.` or

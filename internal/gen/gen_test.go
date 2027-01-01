@@ -38,7 +38,7 @@ func TestEndpointCount(t *testing.T) {
 	if len(c.Endpoints) != 272 {
 		t.Errorf("got %d endpoints, want 272", len(c.Endpoints))
 	}
-	if c.UAPIVersion != "4.1.1" {
+	if c.UAPIVersion != "4.2.0" {
 		t.Errorf("uapi_version = %q", c.UAPIVersion)
 	}
 }
